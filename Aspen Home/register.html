@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إنشاء حساب - Aspen Home</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="top-links">
+    <a href="index.html">WELCOME TO ASPEN HOME</a>
+    <a href="#">MY ACCOUNT</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="#">MY WISHLIST</a>
+  </div>
+  <div class="top-auth">
+    <a href="login.html">LOG IN</a>
+    <a href="register.html">REGISTER</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="search-box">
+    <input type="text" placeholder="Search...">
+    <select>
+      <option>All Categories</option>
+      <option>Mattresses</option>
+      <option>Pillows</option>
+    </select>
+    <button>🔍</button>
+  </div>
+  <div class="logo-box">
+    <img src="aspen.png" class="logo" onerror="this.src='https://placehold.co/100x80/9b6bdb/white?text=Aspen'">
+  </div>
+  <div class="cart-area">
+    <button id="cartBtn">🛒<span id="count">0</span></button>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html">🏠 HOME</a>
+  <a href="#">MATTRESSES ▼</a>
+  <a href="#">PILLOWS</a>
+  <a href="#">BED BASE & HEADBOARD</a>
+  <div class="lang">🇺🇸 English ▼</div>
+</nav>
+
+<!-- REGISTER SECTION -->
+<section class="login-section">
+  <div class="login-container">
+    <div class="login-box">
+      <h2>📝 إنشاء حساب جديد</h2>
+      <p style="text-align: center; margin-bottom: 25px; color: #666;">سجل الآن للاستمتاع بتجربة تسوق مميزة</p>
+      
+      <form id="registerForm">
+        <div class="input-group">
+          <label>الاسم الكامل *</label>
+          <input type="text" id="fullname" placeholder="أحمد محمد" required>
+        </div>
+        
+        <div class="input-group">
+          <label>البريد الإلكتروني *</label>
+          <input type="email" id="email" placeholder="ahmed@example.com" required>
+        </div>
+        
+        <div class="input-group">
+          <label>رقم الهاتف *</label>
+          <input type="tel" id="phone" placeholder="079XXXXXXX" required>
+        </div>
+        
+        <div class="input-group">
+          <label>كلمة المرور *</label>
+          <input type="password" id="password" placeholder="6 أحرف على الأقل" required>
+        </div>
+        
+        <div class="input-group">
+          <label>تأكيد كلمة المرور *</label>
+          <input type="password" id="confirm_password" placeholder="أعد كتابة كلمة المرور" required>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">أوافق على <a href="#" style="color:#9b6bdb;">الشروط والأحكام</a></label>
+        </div>
+        
+        <button type="submit" class="login-btn">إنشاء حساب</button>
+        
+        <div class="register-link">
+          <p>لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<div id="cartBox" class="hidden">
+  <h2>🛒 السلة</h2>
+  <ul id="items"></ul>
+  <h3 id="total"></h3>
+  <button onclick="orderWhatsApp()">📱 اطلب عبر واتساب</button>
+</div>
+
+<!-- WHATSAPP -->
+<a href="#" class="whatsapp">💬</a>
+
+<script>
+let cart = [];
+let selectedProduct = null;
+let quantity = 1;
+
+const products = [
+{ id:1, name:"Snowmass", price:400, img:"sno.jpeg", gallery:["sno1.jpeg","sno.jpeg","sno.jpeg"], desc:"مرتبة سنوماس الفاخرة" },
+{ id:2, name:"Serenity", price:385, img:"sre.jpeg", gallery:["sre.jpeg","sre.jpeg","sre.jpeg"], desc:"مرتبة سيرينيتي" },
+{ id:3, name:"Legacy", price:365, img:"lega.jpeg", gallery:["lega.jpeg","lega.jpeg","lega.jpeg"], desc:"مرتبة ليجاسي" },
+{ id:4, name:"Velour", price:335, img:"velo.jpeg", gallery:["velo.jpeg","velo.jpeg","velo.jpeg"], desc:"مرتبة فلفور" }
+];
+
+function update(){
+  document.getElementById("count").innerText = cart.length;
+  let total = 0;
+  let html = "";
+  cart.forEach((item, i) => {
+    total += item.price;
+    html += `<li>${item.name} - ${item.price} دينار <button onclick="removeItem(${i})">❌</button></li>`;
+  });
+  document.getElementById("items").innerHTML = html;
+  document.getElementById("total").innerText = "المجموع: " + total + " دينار";
+}
+
+function removeItem(i){
+  cart.splice(i, 1);
+  update();
+}
+
+document.getElementById("cartBtn").onclick = () => {
+  document.getElementById("cartBox").classList.toggle("hidden");
+};
+
+function orderWhatsApp(){
+  let message = "🛍️ طلب جديد من Aspen Home:%0A";
+  cart.forEach(item => {
+    message += item.name + " - " + item.price + " دينار%0A";
+  });
+  window.open("https://wa.me/962797713850?text=" + message);
+}
+
+// ========== نظام إنشاء حساب ==========
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  
+  const fullname = document.getElementById("fullname").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm_password").value;
+  const terms = document.getElementById("terms").checked;
+  
+  // التحقق من صحة البيانات
+  if(fullname === "") {
+    alert("⚠️ الرجاء إدخال الاسم الكامل");
+    return;
+  }
+  
+  if(email === "") {
+    alert("⚠️ الرجاء إدخال البريد الإلكتروني");
+    return;
+  }
+  
+  if(!email.includes("@") || !email.includes(".")) {
+    alert("⚠️ الرجاء إدخال بريد إلكتروني صحيح");
+    return;
+  }
+  
+  if(phone === "") {
+    alert("⚠️ الرجاء إدخال رقم الهاتف");
+    return;
+  }
+  
+  if(password === "") {
+    alert("⚠️ الرجاء إدخال كلمة المرور");
+    return;
+  }
+  
+  if(password.length < 6) {
+    alert("⚠️ كلمة المرور يجب أن تكون 6 أحرف على الأقل");
+    return;
+  }
+  
+  if(password !== confirm) {
+    alert("⚠️ كلمة المرور غير متطابقة");
+    return;
+  }
+  
+  if(!terms) {
+    alert("⚠️ الرجاء الموافقة على الشروط والأحكام");
+    return;
+  }
+  
+  // جلب المستخدمين المخزنين
+  let users = JSON.parse(localStorage.getItem("aspenUsers")) || [];
+  
+  // التحقق من وجود البريد الإلكتروني مسبقاً
+  const userExists = users.find(u => u.email === email);
+  if(userExists) {
+    alert("⚠️ هذا البريد الإلكتروني مسجل بالفعل. الرجاء استخدام بريد آخر أو تسجيل الدخول");
+    return;
+  }
+  
+  // إضافة المستخدم الجديد
+  const newUser = {
+    id: Date.now(),
+    fullname: fullname,
+    email: email,
+    phone: phone,
+    password: password,
+    date: new Date().toLocaleDateString()
+  };
+  
+  users.push(newUser);
+  localStorage.setItem("aspenUsers", JSON.stringify(users));
+  
+  alert("✅ تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول");
+  window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

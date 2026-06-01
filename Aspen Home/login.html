@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول - Aspen Home</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="top-links">
+    <a href="index.html">WELCOME TO ASPEN HOME</a>
+    <a href="#">MY ACCOUNT</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="#">MY WISHLIST</a>
+  </div>
+  <div class="top-auth">
+    <a href="login.html">LOG IN</a>
+    <a href="register.html">REGISTER</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="search-box">
+    <input type="text" placeholder="Search...">
+    <select>
+      <option>All Categories</option>
+      <option>Mattresses</option>
+      <option>Pillows</option>
+    </select>
+    <button>🔍</button>
+  </div>
+  <div class="logo-box">
+    <img src="aspen.png" class="logo" onerror="this.src='https://placehold.co/100x80/9b6bdb/white?text=Aspen'">
+  </div>
+  <div class="cart-area">
+    <button id="cartBtn">🛒<span id="count">0</span></button>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html">🏠 HOME</a>
+  <a href="#">MATTRESSES ▼</a>
+  <a href="#">PILLOWS</a>
+  <a href="#">BED BASE & HEADBOARD</a>
+  <div class="lang">🇺🇸 English ▼</div>
+</nav>
+
+<!-- LOGIN SECTION -->
+<section class="login-section">
+  <div class="login-container">
+    <div class="login-box">
+      <h2>🔐 تسجيل الدخول</h2>
+      
+      <form id="loginForm">
+        <div class="input-group">
+          <label>البريد الإلكتروني *</label>
+          <input type="email" id="loginEmail" placeholder="example@email.com" required>
+        </div>
+        
+        <div class="input-group">
+          <label>كلمة المرور *</label>
+          <input type="password" id="loginPassword" placeholder="********" required>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="remember">
+          <label for="remember">تذكرني</label>
+        </div>
+        
+        <div class="forgot-link">
+          <a href="#">نسيت كلمة المرور؟</a>
+        </div>
+        
+        <button type="submit" class="login-btn">دخول</button>
+        
+        <div class="register-link">
+          <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<div id="cartBox" class="hidden">
+  <h2>🛒 السلة</h2>
+  <ul id="items"></ul>
+  <h3 id="total"></h3>
+  <button onclick="orderWhatsApp()">📱 اطلب عبر واتساب</button>
+</div>
+
+<!-- WHATSAPP -->
+<a href="#" class="whatsapp">💬</a>
+
+<script>
+let cart = [];
+let selectedProduct = null;
+let quantity = 1;
+
+const products = [
+{ id:1, name:"Snowmass", price:400, img:"sno.jpeg", gallery:["sno1.jpeg","sno.jpeg","sno.jpeg"], desc:"مرتبة سنوماس الفاخرة" },
+{ id:2, name:"Serenity", price:385, img:"sre.jpeg", gallery:["sre.jpeg","sre.jpeg","sre.jpeg"], desc:"مرتبة سيرينيتي" },
+{ id:3, name:"Legacy", price:365, img:"lega.jpeg", gallery:["lega.jpeg","lega.jpeg","lega.jpeg"], desc:"مرتبة ليجاسي" },
+{ id:4, name:"Velour", price:335, img:"velo.jpeg", gallery:["velo.jpeg","velo.jpeg","velo.jpeg"], desc:"مرتبة فلفور" }
+];
+
+function update(){
+  document.getElementById("count").innerText = cart.length;
+  let total = 0;
+  let html = "";
+  cart.forEach((item, i) => {
+    total += item.price;
+    html += `<li>${item.name} - ${item.price} دينار <button onclick="removeItem(${i})">❌</button></li>`;
+  });
+  document.getElementById("items").innerHTML = html;
+  document.getElementById("total").innerText = "المجموع: " + total + " دينار";
+}
+
+function removeItem(i){
+  cart.splice(i, 1);
+  update();
+}
+
+document.getElementById("cartBtn").onclick = () => {
+  document.getElementById("cartBox").classList.toggle("hidden");
+};
+
+function orderWhatsApp(){
+  let message = "🛍️ طلب جديد من Aspen Home:%0A";
+  cart.forEach(item => {
+    message += item.name + " - " + item.price + " دينار%0A";
+  });
+  window.open("https://wa.me/962797713850?text=" + message);
+}
+
+// ========== نظام تسجيل الدخول ==========
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+  
+  // جلب المستخدمين من localStorage
+  const users = JSON.parse(localStorage.getItem("aspenUsers")) || [];
+  
+  // البحث عن المستخدم
+  const user = users.find(u => u.email === email && u.password === password);
+  
+  if(user) {
+    // حفظ حالة تسجيل الدخول
+    localStorage.setItem("currentUser", JSON.stringify(user));
+    alert("✅ مرحباً " + user.fullname + "! تم تسجيل الدخول بنجاح");
+    window.location.href = "index.html";
+  } else {
+    alert("❌ البريد الإلكتروني أو كلمة المرور غير صحيحة");
+  }
+});
+
+// التحقق من وجود مستخدم مسجل دخول مسبقاً
+window.onload = function() {
+  const currentUser = localStorage.getItem("currentUser");
+  if(currentUser) {
+    const user = JSON.parse(currentUser);
+    document.getElementById("loginEmail").value = user.email;
+  }
+};
+</script>
+
+</body>
+</html>

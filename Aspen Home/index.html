@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspen Home | الرئيسية</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    direction: rtl;
+}
+
+/* ========== شريط علوي ========== */
+.topbar {
+    background: #ececec;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topbar a {
+    text-decoration: none;
+    color: #777;
+    margin-right: 15px;
+}
+
+.topbar a:hover {
+    color: #541bf1;
+}
+
+/* ========== header ========== */
+.header {
+    background: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 40px;
+    overflow: hidden;
+    width: 350px;
+}
+
+.search-box input {
+    border: none;
+    padding: 10px 15px;
+    flex: 1;
+    background: none;
+    outline: none;
+}
+
+.search-box select {
+    border: none;
+    padding: 10px;
+    background: none;
+    outline: none;
+    border-left: 1px solid #ddd;
+}
+
+.search-box button {
+    border: none;
+    background: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.cart-area button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    position: relative;
+}
+
+#count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #541bf1;
+    color: white;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 11px;
+}
+
+/* ========== قائمة التنقل ========== */
+.navbar {
+    background: #e8e8e8;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.navbar a:hover, .navbar a.active {
+    color: #541bf1;
+}
+
+.lang {
+    position: relative;
+    background: white;
+    padding: 6px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.lang-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 8px 0;
+    min-width: 120px;
+    z-index: 100;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.lang-dropdown.show {
+    display: block;
+}
+
+.lang-dropdown div {
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lang-dropdown div:hover {
+    background: #f0f0f0;
+    color: #541bf1;
+}
+
+/* ========== Hero Section ========== */
+.hero-section {
+    height: 125vh;
+    background: url("sno.jpeg") center center/cover no-repeat;
+}
+
+.hero-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero-overlay h1 {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+.hero-overlay p {
+    font-size: 24px;
+}
+
+/* ========== قسم اللاتكس ========== */
+.latex-simple {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.latex-simple-grid {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.latex-simple-image {
+    flex: 1;
+    min-width: 350px;
+}
+
+.latex-simple-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.latex-simple-content {
+    flex: 1.2;
+    min-width: 350px;
+}
+
+.latex-simple-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 25px;
+}
+
+.latex-simple-title span {
+    color: #541bf1;
+    font-style: italic;
+}
+
+.latex-simple-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+    text-align: justify;
+}
+
+.latex-simple-text p {
+    margin-bottom: 20px;
+}
+
+.latex-simple-text strong {
+    color: #541bf1;
+}
+
+.latex-simple-expert {
+    margin-top: 30px;
+}
+
+.latex-simple-btn {
+    background: linear-gradient(135deg, #541bf1, #3a86ff);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.latex-simple-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(155, 107, 219, 0.3);
+}
+
+/* ========== سلة التسوق ========== */
+#cartBox {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    background: white;
+    width: 340px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    border-radius: 16px;
+    z-index: 1000;
+}
+
+#cartBox h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+#cartBox ul {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0;
+}
+
+#cartBox li {
+    list-style: none;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+#cartBox button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #541bf1;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 30px;
+    margin-top: 8px;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #541bf1;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 24px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ========== تذييل الصفحة (Footer) ========== */
+.footer {
+    background: #1a1a2e;
+    color: #ccc;
+    padding: 60px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-col h4:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 2px;
+    background: #541bf1;
+}
+
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #541bf1;
+    padding-right: 5px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icons a {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: #541bf1;
+    transform: translateY(-3px);
+}
+
+/* طرق الدفع */
+.payment-methods {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.payment-icon {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.payment-icon i {
+    font-size: 24px;
+}
+
+.payment-icon.visa i { color: #1a1f71; }
+.payment-icon.mastercard i { color: #eb001b; }
+.payment-icon.paypal i { color: #003087; }
+
+/* قسم الاشتراك */
+.newsletter {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.newsletter h4 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.newsletter p {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    outline: none;
+}
+
+.newsletter-form input::placeholder {
+    color: #888;
+}
+
+.newsletter-form button {
+    background: linear-gradient(135deg, #541bf1, #3a86ff);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.newsletter-form button:hover {
+    transform: translateY(-2px);
+}
+
+/* حقوق الملكية */
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 13px;
+    color: #888;
+}
+
+/* ========== استجابة للجوال ========== */
+@media (max-width: 900px) {
+    .topbar, .header, .navbar {
+        padding: 12px 20px;
+    }
+    
+    .hero-overlay h1 {
+        font-size: 40px;
+    }
+    
+    .hero-overlay p {
+        font-size: 18px;
+    }
+    
+    .latex-simple-grid {
+        flex-direction: column;
+    }
+    
+    .latex-simple-image {
+        min-width: 280px;
+    }
+    
+    .latex-simple-title {
+        font-size: 28px;
+        text-align: center;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    #cartBox {
+        width: 300px;
+        right: 10px;
+    }
+    
+    .footer-grid {
+        gap: 30px;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-links">
+    <a href="index.html">🏠 WELCOME TO ASPEN HOME</a>
+    <a href="account.html">MY ACCOUNT</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="wishlist.html">MY WISHLIST</a>
+    <a href="admin-login.html" style="background:#541bf1; color:white; padding:5px 12px; border-radius:20px;">ADMIN</a>
+  </div>
+  <div class="top-auth" id="topAuth">
+    <a href="login.html">LOG IN</a>
+    <a href="register.html">REGISTER</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="logo-box">
+    <a href="index.html">
+      <img src="aspen.png" class="logo" onerror="this.src='https://placehold.co/100x80/9b6bdb/white?text=Aspen'">
+    </a>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search...">
+    <select id="categorySelect">
+      <option>All Categories</option>
+      <option>Mattresses</option>
+      <option>Pillows</option>
+      <option>Bed Base</option>
+    </select>
+    <button>🔍</button>
+  </div>
+  <div class="cart-area">
+    <button id="cartBtn">🛒<span id="count">0</span></button>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a href="index.html" class="active">🏠 HOME</a>
+  <a href="mattresses.html">MATTRESSES ▼</a>
+  <a href="pillows.html">PILLOWS</a>
+  <a href="bedbase.html">BED BASE & HEADBOARD</a>
+  <div class="lang" id="langSwitcher">
+    <span id="currentLang">🇺🇸 English</span> ▼
+    <div class="lang-dropdown" id="langDropdown">
+      <div onclick="switchLanguage('en')">🇺🇸 English</div>
+      <div onclick="switchLanguage('ar')">🇸🇦 العربية</div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-section">
+  <div class="hero-overlay">
+  </div>
+</section>
+
+<!-- ========== قسم اللاتكس الطبيعي ========== -->
+<section class="latex-simple">
+  <div class="container">
+    <div class="latex-simple-grid">
+      
+         <div class="latex-simple-image latex-circle-wrapper">
+             <img src="latex.jpg"
+             alt="Natural Latex"
+             class="latex-circle">
+         </div>
+      
+      <div class="latex-simple-content">
+        <h2 class="latex-simple-title">Natural rubber <span>"Latex"</span></h2>
+        
+        <div class="latex-simple-text">
+          <p>Natural rubber "Latex" is produced from plants and is classified as a polymer. A polymer is a chemical compound with large molecules made of many smaller molecules of the same kind. Some polymers exist naturally and others are produced in laboratories and factories. A polymer is a chemical compound with large molecules made of many smaller molecules of the same kind. Some polymers exist naturally and others are produced in laboratories and factories.</p>
+          
+          <p>Natural rubber is one of the most important polymers for human society. Natural rubber is an essential raw material used in the creation of more than 40,000 products. It is used in medical devices, <strong>Mattresses, pillows</strong>, surgical gloves, aircraft and car tires, pacifiers, clothes, toys, etc. Natural rubber is obtained from latex, a milky liquid present in either the latex vessels (ducts) or in the cells of rubber-producing plants. Around 20,000 species of plants produce latex, but only 2,500 species have been found to contain rubber in their <strong>Latex</strong>. The biological function of rubber for the plants is not fully known. However, it has been shown that rubber can help plants to heal after they are damaged, by covering wounds and stopping the bleeding. This blocks the entry of harmful bacteria and viruses into the plants.</p>
+        </div>
+        
+        <div class="latex-simple-expert">
+          <button class="latex-simple-btn" onclick="talkToExpert()">💬 Talk to a sleep expert</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- سلة التسوق المنبثقة -->
+<div id="cartBox" class="hidden">
+  <h2>🛒 سلة التسوق</h2>
+  <ul id="items"></ul>
+  <h3 id="total"></h3>
+  <button onclick="goToCheckout()" style="background: linear-gradient(135deg, #541bf1, #3a86ff); margin-bottom: 10px;">💳 إتمام الدفع</button>
+  <button onclick="orderWhatsApp()">📱 اطلب عبر واتساب</button>
+</div>
+
+<a href="#" class="whatsapp">💬</a>
+
+<!-- ========== تذييل الصفحة (Footer) ========== -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            
+            <!-- قسم الاشتراك -->
+            <div class="footer-col">
+                <div class="newsletter">
+                    <h4>BE THE FIRST TO KNOW</h4>
+                    <p>Get all information of the best Aspen Home Products, Sales and Offers. Subscribe with us today.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email address" id="newsletterEmail">
+                        <button onclick="subscribeNewsletter()">Subscribe</button>
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1iqdamb648/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/aspenhome.jo" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <!-- معلومات التواصل -->
+            <div class="footer-col">
+                <h4>CONTACT INFORMATION</h4>
+                <p><i class="fas fa-map-marker-alt"></i> outba alsalmi, Amman, Jordan</p>
+                <p><i class="fas fa-phone"></i> (962) 797713850</p>
+                <p><i class="fas fa-envelope"></i> marketing@aspenhome.jo</p>
+                <p><i class="fas fa-envelope"></i> salesupport@aspenhome.jo</p>
+            </div>
+            
+            <!-- حسابي -->
+            <div class="footer-col">
+                <h4>MY ACCOUNT</h4>
+                <ul>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                </ul>
+            </div>
+            
+            <!-- المميزات الرئيسية -->
+            <div class="footer-col">
+                <h4>MAIN FEATURES</h4>
+                <ul>
+                    <li><a href="#">Order history</a></li>
+                    <li><a href="#">Advanced search</a></li>
+                    <li><a href="wishlist.html">My wishlist</a></li>
+                </ul>
+            </div>
+            
+            <!-- روابط إضافية -->
+            <div class="footer-col">
+                <h4>ASPEN HOME</h4>
+                <ul>
+                    <li><a href="#">Free Consultation</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Aspen Home Blog</a></li>
+                </ul>
+            </div>
+            
+        </div>
+        
+        <!-- طرق الدفع -->
+        <div class="payment-methods">
+            <div class="payment-icon visa">
+                <i class="fab fa-cc-visa"></i> VISA
+            </div>
+            <div class="payment-icon paypal">
+                <i class="fab fa-cc-paypal"></i> PayPal
+            </div>
+            <div class="payment-icon mastercard">
+                <i class="fab fa-cc-mastercard"></i> Mastercard
+            </div>
+        </div>
+        
+        <!-- حقوق الملكية -->
+        <div class="copyright">
+            © ASPEN HOME LTD 2025. All Rights Reserved
+        </div>
+    </div>
+</footer>
+
+<script>
+// ========== نظام السلة الموحد ==========
+let cart = JSON.parse(localStorage.getItem('aspenCart')) || [];
+
+function saveCart() {
+    localStorage.setItem('aspenCart', JSON.stringify(cart));
+    updateCartDisplay();
+}
+
+function updateCartDisplay() {
+    const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+    const countSpan = document.getElementById('count');
+    if(countSpan) countSpan.innerText = count;
+    
+    const itemsContainer = document.getElementById("items");
+    const totalSpan = document.getElementById("total");
+    if(itemsContainer) {
+        let total = 0;
+        let html = "";
+        cart.forEach((item, i) => {
+            total += item.price * (item.quantity || 1);
+            html += `<li>${item.name} ${item.size ? `(${item.size})` : ''} x${item.quantity || 1} - ${(item.price * (item.quantity || 1)).toFixed(2)} دينار <button onclick="removeItem(${i})">❌</button></li>`;
+        });
+        itemsContainer.innerHTML = html;
+        if(totalSpan) totalSpan.innerText = "المجموع: " + total.toFixed(2) + " دينار";
+    }
+}
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    saveCart();
+}
+
+function goToCheckout() {
+    if(cart.length === 0) {
+        alert("السلة فارغة! أضف منتجات أولاً");
+        return;
+    }
+    window.location.href = "checkout.html";
+}
+
+function orderWhatsApp() {
+    if(cart.length === 0) {
+        alert("السلة فارغة! أضف منتجات أولاً");
+        return;
+    }
+    let message = "🛍️ طلب جديد من Aspen Home:%0A";
+    cart.forEach(item => {
+        message += `${item.name} ${item.size ? `(${item.size})` : ''} x${item.quantity || 1} - ${(item.price * (item.quantity || 1)).toFixed(2)} دينار%0A`;
+    });
+    window.open("https://wa.me/962797713850?text=" + message);
+}
+
+function talkToExpert() {
+    window.open("https://wa.me/962797713850?text=Hello%2C%20I%20need%20help%20with%20Aspen%20Home%20products");
+}
+
+function subscribeNewsletter() {
+    const email = document.getElementById('newsletterEmail').value;
+    if(email) {
+        alert(`Thank you for subscribing! ${email}`);
+        document.getElementById('newsletterEmail').value = '';
+    } else {
+        alert('Please enter your email address');
+    }
+}
+
+document.getElementById("cartBtn").onclick = () => {
+    document.getElementById("cartBox").classList.toggle("hidden");
+};
+
+// ========== الترجمة ==========
+const translations = {
+    en: {
+        welcome: "🏠 WELCOME TO ASPEN HOME", myaccount: "MY ACCOUNT", aboutus: "ABOUT US",
+        wishlist: "MY WISHLIST", login: "LOG IN", register: "REGISTER", home: "🏠 HOME",
+        mattresses: "MATTRESSES ▼", pillows: "PILLOWS", bedbase: "BED BASE & HEADBOARD",
+        allcategories: "All Categories", search: "Search...", heroTitle: "Aspen Home",
+        heroSubtitle: "Luxury Bedding & Mattresses", logout: "🚪 Logout",
+        welcomeBack: "Welcome", emptyCart: "Cart is empty! Add products first", total: "Total: ",
+        latexTitle: "Natural rubber",
+        latexTitleSpan: '"Latex"',
+        latexText1: 'Natural rubber "Latex" is produced from plants and is classified as a polymer. A polymer is a chemical compound with large molecules made of many smaller molecules of the same kind. Some polymers exist naturally and others are produced in laboratories and factories. A polymer is a chemical compound with large molecules made of many smaller molecules of the same kind. Some polymers exist naturally and others are produced in laboratories and factories.',
+        latexText2: 'Natural rubber is one of the most important polymers for human society. Natural rubber is an essential raw material used in the creation of more than 40,000 products. It is used in medical devices, <strong>Mattresses, pillows</strong>, surgical gloves, aircraft and car tires, pacifiers, clothes, toys, etc. Natural rubber is obtained from latex, a milky liquid present in either the latex vessels (ducts) or in the cells of rubber-producing plants. Around 20,000 species of plants produce latex, but only 2,500 species have been found to contain rubber in their <strong>Latex</strong>. The biological function of rubber for the plants is not fully known. However, it has been shown that rubber can help plants to heal after they are damaged, by covering wounds and stopping the bleeding. This blocks the entry of harmful bacteria and viruses into the plants.',
+        expertBtn: "💬 Talk to a sleep expert"
+    },
+    ar: {
+        welcome: "🏠 مرحباً بكم في اسبن هوم", myaccount: "حسابي", aboutus: "من نحن",
+        wishlist: "قائمة الرغبات", login: "تسجيل دخول", register: "إنشاء حساب",
+        home: "🏠 الرئيسية", mattresses: "الفرشات ▼", pillows: "المخدات",
+        bedbase: "قاعدة ورأسيات التخت", allcategories: "جميع الأقسام", search: "بحث...",
+        heroTitle: "اسبن هوم", heroSubtitle: "فرشات ومفروشات فاخرة", logout: "🚪 تسجيل خروج",
+        welcomeBack: "أهلاً", emptyCart: "سلة التسوق فارغة! أضف منتجات أولاً", total: "المجموع: ",
+        latexTitle: "المطاط الطبيعي",
+        latexTitleSpan: '"اللاتكس"',
+        latexText1: 'المطاط الطبيعي "اللاتكس" يتم إنتاجه من النباتات ويصنف على أنه بوليمر. البوليمر هو مركب كيميائي ذو جزيئات كبيرة مكونة من العديد من الجزيئات الصغيرة من نفس النوع. بعض البوليمرات توجد بشكل طبيعي والبعض الآخر يتم إنتاجه في المختبرات والمصانع. البوليمر هو مركب كيميائي ذو جزيئات كبيرة مكونة من العديد من الجزيئات الصغيرة من نفس النوع. بعض البوليمرات توجد بشكل طبيعي والبعض الآخر يتم إنتاجه في المختبرات والمصانع.',
+        latexText2: 'المطاط الطبيعي هو أحد أهم البوليمرات للمجتمع البشري. يستخدم المطاط الطبيعي كمادة خام أساسية في صناعة أكثر من 40,000 منتج. يستخدم في الأجهزة الطبية، <strong>المراتب والمخدات</strong>، القفازات الجراحية، إطارات الطائرات والسيارات، لهايات الأطفال، الملابس، الألعاب، وغيرها. يتم الحصول على المطاط الطبيعي من اللاتكس، وهو سائل حليبي موجود في أوعية اللاتكس أو في خلايا النباتات المنتجة للمطاط. حوالي 20,000 نوع من النباتات تنتج اللاتكس، ولكن فقط 2,500 نوع وجد أنها تحتوي على المطاط في <strong>اللاتكس</strong> الخاص بها. الوظيفة البيولوجية للمطاط للنباتات غير معروفة تماماً. ومع ذلك، فقد ثبت أن المطاط يمكن أن يساعد النباتات على الشفاء بعد تعرضها للتلف، من خلال تغطية الجروح ووقف النزيف. وهذا يمنع دخول البكتيريا والفيروسات الضارة إلى النباتات.',
+        expertBtn: "💬 تحدث مع خبير النوم"
+    }
+};
+
+let currentLanguage = localStorage.getItem("language") || "en";
+
+function switchLanguage(lang) {
+    currentLanguage = lang;
+    localStorage.setItem("language", lang);
+    updatePageLanguage();
+    document.getElementById("currentLang").innerHTML = lang === "en" ? "🇺🇸 English" : "🇸🇦 العربية";
+    document.querySelector("html").lang = lang === "en" ? "en" : "ar";
+    document.body.style.direction = lang === "en" ? "ltr" : "rtl";
+}
+
+function updatePageLanguage() {
+    const elements = {
+        welcome: document.querySelector('.top-links a:first-child'),
+        myaccount: document.querySelector('.top-links a:nth-child(2)'),
+        aboutus: document.querySelector('.top-links a:nth-child(3)'),
+        wishlist: document.querySelector('.top-links a:nth-child(4)'),
+        login: document.querySelector('.top-auth a:first-child'),
+        register: document.querySelector('.top-auth a:last-child'),
+        home: document.querySelector('.navbar a:first-child'),
+        mattressesNav: document.querySelector('.navbar a:nth-child(2)'),
+        pillowsNav: document.querySelector('.navbar a:nth-child(3)'),
+        bedbaseNav: document.querySelector('.navbar a:nth-child(4)')
+    };
+    if(elements.welcome) elements.welcome.textContent = translations[currentLanguage].welcome;
+    if(elements.myaccount) elements.myaccount.textContent = translations[currentLanguage].myaccount;
+    if(elements.aboutus) elements.aboutus.textContent = translations[currentLanguage].aboutus;
+    if(elements.wishlist) elements.wishlist.textContent = translations[currentLanguage].wishlist;
+    if(elements.login) elements.login.textContent = translations[currentLanguage].login;
+    if(elements.register) elements.register.textContent = translations[currentLanguage].register;
+    if(elements.home) elements.home.textContent = translations[currentLanguage].home;
+    if(elements.mattressesNav) elements.mattressesNav.textContent = translations[currentLanguage].mattresses;
+    if(elements.pillowsNav) elements.pillowsNav.textContent = translations[currentLanguage].pillows;
+    if(elements.bedbaseNav) elements.bedbaseNav.textContent = translations[currentLanguage].bedbase;
+    
+    const searchInput = document.getElementById("searchInput");
+    if(searchInput) searchInput.placeholder = translations[currentLanguage].search;
+    
+    const categorySelect = document.getElementById("categorySelect");
+    if(categorySelect && categorySelect.options[0]) {
+        categorySelect.options[0].textContent = translations[currentLanguage].allcategories;
+        categorySelect.options[1].textContent = translations[currentLanguage].mattresses.replace(' ▼', '');
+        categorySelect.options[2].textContent = translations[currentLanguage].pillows;
+        if(categorySelect.options[3]) categorySelect.options[3].textContent = "Bed Base";
+    }
+    
+    const heroTitle = document.getElementById("heroTitle");
+    if(heroTitle) heroTitle.textContent = translations[currentLanguage].heroTitle;
+    const heroSubtitle = document.getElementById("heroSubtitle");
+    if(heroSubtitle) heroSubtitle.textContent = translations[currentLanguage].heroSubtitle;
+    
+    const latexTitle = document.querySelector('.latex-simple-title');
+    if(latexTitle) {
+        latexTitle.innerHTML = `${translations[currentLanguage].latexTitle} <span>${translations[currentLanguage].latexTitleSpan}</span>`;
+    }
+    
+    const latexTexts = document.querySelectorAll('.latex-simple-text p');
+    if(latexTexts.length >= 2) {
+        latexTexts[0].innerHTML = translations[currentLanguage].latexText1;
+        latexTexts[1].innerHTML = translations[currentLanguage].latexText2;
+    }
+    
+    const expertBtn = document.querySelector('.latex-simple-btn');
+    if(expertBtn) {
+        expertBtn.innerHTML = translations[currentLanguage].expertBtn;
+    }
+    
+    updateCartDisplay();
+}
+
+const langSwitcher = document.getElementById("langSwitcher");
+if(langSwitcher) {
+    langSwitcher.addEventListener("click", function(e) {
+        e.stopPropagation();
+        document.getElementById("langDropdown").classList.toggle("show");
+    });
+}
+document.addEventListener("click", function() {
+    const dropdown = document.getElementById("langDropdown");
+    if(dropdown) dropdown.classList.remove("show");
+});
+
+function checkLoginStatus() {
+    const currentUser = localStorage.getItem("currentUser");
+    const topAuth = document.getElementById("topAuth");
+    if(currentUser) {
+        const user = JSON.parse(currentUser);
+        topAuth.innerHTML = `<a href="account.html">👋 ${translations[currentLanguage].welcomeBack} ${user.fullname.split(' ')[0]}</a>
+                             <a href="#" onclick="logout()">${translations[currentLanguage].logout}</a>`;
+    }
+}
+function logout() { localStorage.removeItem("currentUser"); window.location.href = "index.html"; }
+
+const savedLang = localStorage.getItem("language");
+if(savedLang) switchLanguage(savedLang); else switchLanguage("en");
+checkLoginStatus();
+document.querySelector(".whatsapp").href = "https://wa.me/962797713850";
+updateCartDisplay();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدفع - Aspen Home</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    direction: rtl;
+}
+
+.topbar {
+    background: #ececec;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.topbar a {
+    text-decoration: none;
+    color: #777;
+    margin-right: 15px;
+}
+
+.header {
+    background: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+}
+
+.navbar {
+    background: #e8e8e8;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #541bf1;
+}
+
+/* ========== صفحة الدفع ========== */
+.checkout-page {
+    padding: 40px 0;
+    min-height: 80vh;
+}
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+@media (max-width: 900px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.payment-card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #e7e3ff;
+}
+
+.payment-card h2 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    background: white;
+}
+
+.payment-method.selected {
+    border-color: #541bf1;
+    background: #f5f0ff;
+}
+
+.payment-method i {
+    font-size: 24px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: 0.3s;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    outline: none;
+    border-color: #541bf1;
+    box-shadow: 0 0 0 3px rgba(84,27,241,0.1);
+}
+
+.row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #541bf1, #3a86ff);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.pay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(84,27,241,0.4);
+}
+
+.paypal-btn {
+    background: #0070ba;
+}
+
+.paypal-btn:hover {
+    background: #003087;
+}
+
+.order-summary {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #e7e3ff;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.order-summary h2 {
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e7e3ff;
+}
+
+.order-items {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+
+.summary-row.total {
+    font-weight: bold;
+    font-size: 20px;
+    border-top: 2px solid #e7e3ff;
+    margin-top: 10px;
+    padding-top: 15px;
+    color: #2c3e50;
+}
+
+.hidden {
+    display: none;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 24px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.footer {
+    background: #1a1a2e;
+    color: #ccc;
+    padding: 40px 0 20px;
+    margin-top: 60px;
+    text-align: center;
+}
+
+/* معلومات العميل */
+.client-info-section {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #e7e3ff;
+}
+
+.client-info-section h3 {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e7e3ff;
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-links">
+    <a href="index.html">🏠 WELCOME TO ASPEN HOME</a>
+    <a href="account.html">MY ACCOUNT</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="wishlist.html">MY WISHLIST</a>
+  </div>
+  <div class="top-auth">
+    <a href="login.html">LOG IN</a>
+    <a href="register.html">REGISTER</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="logo-box">
+    <a href="index.html">
+      <img src="aspen.png" class="logo" onerror="this.src='https://placehold.co/100x80/541bf1/white?text=Aspen'">
+    </a>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a href="index.html">🏠 HOME</a>
+  <a href="mattresses.html">MATTRESSES ▼</a>
+  <a href="pillows.html">PILLOWS</a>
+  <a href="bedbase.html">BED BASE & HEADBOARD</a>
+  <div class="lang">🇺🇸 English ▼</div>
+</nav>
+
+<section class="checkout-page">
+  <div class="checkout-container">
+    
+    <div>
+      <!-- معلومات العميل -->
+      <div class="client-info-section">
+        <h3>👤 معلومات العميل</h3>
+        <div class="input-group">
+          <label>الاسم الكامل *</label>
+          <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required>
+        </div>
+        <div class="input-group">
+          <label>رقم الهاتف *</label>
+          <input type="tel" id="phoneNumber" placeholder="079XXXXXXX" required>
+        </div>
+        <div class="input-group">
+          <label>العنوان *</label>
+          <textarea id="address" rows="2" placeholder="العنوان بالكامل - city, street, building number" required></textarea>
+        </div>
+        <div class="input-group">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <textarea id="notes" rows="2" placeholder="أي ملاحظات إضافية..."></textarea>
+        </div>
+      </div>
+      
+      <!-- قسم الدفع -->
+      <div class="payment-card">
+        <h2>💳 إتمام الدفع</h2>
+        
+        <div class="payment-methods">
+          <div class="payment-method selected" data-method="card">
+            <i class="fab fa-cc-visa"></i>
+            <span>بطاقة ائتمانية</span>
+          </div>
+          <div class="payment-method" data-method="paypal">
+            <i class="fab fa-paypal"></i>
+            <span>PayPal</span>
+          </div>
+        </div>
+        
+        <!-- نموذج الدفع بالبطاقة -->
+        <div id="cardForm">
+          <form id="paymentForm">
+            <div class="input-group">
+              <label>الاسم على البطاقة</label>
+              <input type="text" id="cardName" placeholder="AS SHOWN ON CARD" required>
+            </div>
+            
+            <div class="input-group">
+              <label>رقم البطاقة</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+            
+            <div class="row-2">
+              <div class="input-group">
+                <label>تاريخ الانتهاء</label>
+                <input type="text" id="cardExpiry" placeholder="MM/YY" required>
+              </div>
+              <div class="input-group">
+                <label>CVV</label>
+                <input type="text" id="cardCvv" placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+            
+            <button type="submit" class="pay-btn">💳 دفع الآن</button>
+          </form>
+        </div>
+        
+        <!-- زر PayPal -->
+        <div id="paypalForm" class="hidden">
+          <button id="paypalButton" class="pay-btn paypal-btn" onclick="processPayPal()">
+            <i class="fab fa-paypal"></i> الدفع عبر PayPal
+          </button>
+        </div>
+        
+        <div style="text-align: center; margin: 20px 0;">
+          <p style="color: #666;">أو</p>
+          <button onclick="orderWhatsApp()" style="background: #25D366; color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; margin-top: 10px;">
+            <i class="fab fa-whatsapp"></i> طلب عبر واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- ملخص الطلب -->
+    <div class="order-summary" id="orderSummary">
+      <h2>🛒 ملخص الطلب</h2>
+      <div id="orderItemsContainer"></div>
+      <div id="summaryDetails"></div>
+    </div>
+    
+  </div>
+</section>
+
+<a href="#" class="whatsapp">💬</a>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="copyright">© ASPEN HOME LTD 2025. All Rights Reserved</div>
+  </div>
+</footer>
+
+<script>
+// جلب السلة من localStorage
+let cart = JSON.parse(localStorage.getItem('aspenCart')) || [];
+
+// ========== عرض ملخص الطلب ==========
+function displayOrderSummary() {
+  const container = document.getElementById('orderItemsContainer');
+  const summaryDiv = document.getElementById('summaryDetails');
+  
+  if(!cart || cart.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:40px;"><i class="fas fa-shopping-cart" style="font-size:64px;color:#ddd;"></i><p>سلة التسوق فارغة</p><a href="mattresses.html" style="display:inline-block;margin-top:20px;background:#541bf1;color:white;padding:10px 20px;border-radius:30px;text-decoration:none;">تسوق الآن</a></div>`;
+    summaryDiv.innerHTML = '';
+    return 0;
+  }
+  
+  let itemsHtml = '<div class="order-items">';
+  let total = 0;
+  
+  cart.forEach(item => {
+    const itemTotal = item.price * (item.quantity || 1);
+    total += itemTotal;
+    itemsHtml += `
+      <div class="order-item">
+        <span>${item.name} ${item.size ? `(${item.size})` : ''} x${item.quantity || 1}</span>
+        <span style="color:#541bf1;font-weight:bold;">${itemTotal.toFixed(2)} دينار</span>
+      </div>
+    `;
+  });
+  
+  itemsHtml += '</div>';
+  
+  const shipping = total > 100 ? 0 : 10;
+  const finalTotal = total + shipping;
+  
+  summaryDiv.innerHTML = `
+    <div class="summary-row"><span>المجموع الفرعي</span><span>${total.toFixed(2)} دينار</span></div>
+    <div class="summary-row"><span>الشحن</span><span>${shipping === 0 ? 'مجاني' : shipping + ' دينار'}</span></div>
+    <div class="summary-row total"><span>الإجمالي</span><span>${finalTotal.toFixed(2)} دينار</span></div>
+  `;
+  
+  container.innerHTML = itemsHtml;
+  return finalTotal;
+}
+
+// ========== التحقق من بيانات العميل ==========
+function validateClientInfo() {
+  const fullName = document.getElementById('fullName').value;
+  const phone = document.getElementById('phoneNumber').value;
+  const address = document.getElementById('address').value;
+  
+  if(!fullName) {
+    alert('الرجاء إدخال الاسم الكامل');
+    return false;
+  }
+  if(!phone) {
+    alert('الرجاء إدخال رقم الهاتف');
+    return false;
+  }
+  if(!address) {
+    alert('الرجاء إدخال العنوان');
+    return false;
+  }
+  return { fullName, phone, address };
+}
+
+// ========== التبديل بين طرق الدفع ==========
+document.querySelectorAll('.payment-method').forEach(method => {
+  method.addEventListener('click', function() {
+    document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+    this.classList.add('selected');
+    
+    const methodType = this.getAttribute('data-method');
+    if(methodType === 'paypal') {
+      document.getElementById('cardForm').classList.add('hidden');
+      document.getElementById('paypalForm').classList.remove('hidden');
+    } else {
+      document.getElementById('cardForm').classList.remove('hidden');
+      document.getElementById('paypalForm').classList.add('hidden');
+    }
+  });
+});
+
+// ========== معالجة الدفع بالبطاقة ==========
+document.getElementById('paymentForm')?.addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  if(!cart || cart.length === 0) {
+    alert('سلة التسوق فارغة! أضف منتجات أولاً');
+    return;
+  }
+  
+  // التحقق من بيانات العميل
+  const clientInfo = validateClientInfo();
+  if(!clientInfo) return;
+  
+  const cardName = document.getElementById('cardName').value;
+  const cardNumber = document.getElementById('cardNumber').value;
+  const cardExpiry = document.getElementById('cardExpiry').value;
+  const cardCvv = document.getElementById('cardCvv').value;
+  
+  if(!cardName || !cardNumber || !cardExpiry || !cardCvv) {
+    alert('الرجاء إدخال جميع بيانات البطاقة');
+    return;
+  }
+  
+  const cleanCardNumber = cardNumber.replace(/\s/g, '');
+  if(cleanCardNumber.length < 16) {
+    alert('رقم البطاقة غير صحيح (يجب أن يكون 16 رقم)');
+    return;
+  }
+  
+  const total = displayOrderSummary();
+  const notes = document.getElementById('notes').value;
+  
+  // حفظ الطلب مع معلومات العميل
+  const order = {
+    id: Date.now(),
+    customerName: clientInfo.fullName,
+    phone: clientInfo.phone,
+    address: clientInfo.address,
+    notes: notes,
+    total: total,
+    items: [...cart],
+    status: 'paid',
+    paymentMethod: 'card',
+    date: new Date().toLocaleString()
+  };
+  
+  let orders = JSON.parse(localStorage.getItem('aspenOrders')) || [];
+  orders.push(order);
+  localStorage.setItem('aspenOrders', JSON.stringify(orders));
+  
+  alert('✅ تمت عملية الدفع بنجاح!\nشكراً لتسوقك مع اسبن هوم');
+  
+  // مسح السلة
+  localStorage.removeItem('aspenCart');
+  cart = [];
+  displayOrderSummary();
+  
+  // تحديث عدد السلة
+  const countSpan = document.getElementById('count');
+  if(countSpan) countSpan.innerText = '0';
+  
+  window.location.href = 'index.html';
+});
+
+// ========== معالجة الدفع عبر PayPal ==========
+function processPayPal() {
+  if(!cart || cart.length === 0) {
+    alert('سلة التسوق فارغة! أضف منتجات أولاً');
+    return;
+  }
+  
+  const clientInfo = validateClientInfo();
+  if(!clientInfo) return;
+  
+  const total = displayOrderSummary();
+  const notes = document.getElementById('notes').value;
+  
+  alert('🔄 جاري التوجيه إلى PayPal...');
+  
+  // حفظ الطلب مؤقتاً
+  const order = {
+    id: Date.now(),
+    customerName: clientInfo.fullName,
+    phone: clientInfo.phone,
+    address: clientInfo.address,
+    notes: notes,
+    total: total,
+    items: [...cart],
+    status: 'pending',
+    paymentMethod: 'paypal',
+    date: new Date().toLocaleString()
+  };
+  
+  let orders = JSON.parse(localStorage.getItem('aspenOrders')) || [];
+  orders.push(order);
+  localStorage.setItem('aspenOrders', JSON.stringify(orders));
+  
+  window.open('https://www.paypal.com/signin', '_blank');
+  alert('✅ تم إنشاء الطلب. يرجى إتمام الدفع عبر PayPal');
+  
+  localStorage.removeItem('aspenCart');
+  cart = [];
+  displayOrderSummary();
+}
+
+// ========== الطلب عبر واتساب ==========
+function orderWhatsApp() {
+  if(!cart || cart.length === 0) {
+    alert('السلة فارغة! أضف منتجات أولاً');
+    return;
+  }
+  
+  const fullName = document.getElementById('fullName').value;
+  const phone = document.getElementById('phoneNumber').value;
+  const address = document.getElementById('address').value;
+  const notes = document.getElementById('notes').value;
+  
+  if(!fullName || !phone || !address) {
+    alert('الرجاء إدخال الاسم الكامل ورقم الهاتف والعنوان أولاً');
+    return;
+  }
+  
+  let total = 0;
+  let message = "🛍️ *طلب جديد من Aspen Home*%0A%0A";
+  message += "*معلومات العميل:*%0A";
+  message += `👤 الاسم: ${fullName}%0A`;
+  message += `📞 الهاتف: ${phone}%0A`;
+  message += `📍 العنوان: ${address}%0A`;
+  if(notes) message += `📝 ملاحظات: ${notes}%0A`;
+  message += `%0A*المنتجات:*%0A`;
+  
+  cart.forEach(item => {
+    const itemTotal = item.price * (item.quantity || 1);
+    total += itemTotal;
+    message += `📦 ${item.name} ${item.size ? `(${item.size})` : ''} × ${item.quantity || 1} = ${itemTotal.toFixed(2)} دينار%0A`;
+  });
+  
+  const shipping = total > 100 ? 0 : 10;
+  const finalTotal = total + shipping;
+  
+  message += `%0A*المجموع: ${total.toFixed(2)} دينار*%0A`;
+  message += `*الشحن: ${shipping === 0 ? 'مجاني' : shipping + ' دينار'}*%0A`;
+  message += `*الإجمالي الكلي: ${finalTotal.toFixed(2)} دينار*%0A%0A`;
+  message += `📍 الرجاء تأكيد الطلب وشكراً لثقتكم ❤️`;
+  
+  window.open("https://wa.me/962797713850?text=" + message);
+}
+
+// ========== تحديث أيقونة السلة ==========
+function updateCartIcon() {
+  const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  const countSpan = document.getElementById('count');
+  if(countSpan) countSpan.innerText = count;
+}
+
+// ========== تحميل بيانات المستخدم إذا كان مسجل دخول ==========
+function loadUserData() {
+  const currentUser = localStorage.getItem('currentUser');
+  if(currentUser) {
+    const user = JSON.parse(currentUser);
+    document.getElementById('fullName').value = user.fullname || '';
+    document.getElementById('phoneNumber').value = user.phone || '';
+    
+    // تحميل العنوان المحفوظ
+    const savedAddress = localStorage.getItem('userAddress_' + user.email);
+    if(savedAddress) {
+      const address = JSON.parse(savedAddress);
+      document.getElementById('address').value = address.streetAddress || '';
+    }
+  }
+}
+
+// ========== تحميل الصفحة ==========
+displayOrderSummary();
+updateCartIcon();
+loadUserData();
+document.querySelector(".whatsapp").href = "https://wa.me/962797713850";
+</script>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspen Home | المخدات</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+    .detail-desc {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #333;
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .detail-desc strong {
+        color: #9b6bdb;
+    }
+    .feature-badge {
+        display: inline-block;
+        background: #9b6bdb;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin: 3px;
+    }
+    .products {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        padding: 40px;
+        max-width: 2000px;
+        margin: 0 auto;
+    }
+    @media (max-width: 1000px) {
+        .products { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+        .products { grid-template-columns: 1fr; }
+    }
+    .card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: 0.3s;
+        cursor: pointer;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(155,107,219,0.15);
+    }
+    .card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+    .card-body {
+        padding: 20px;
+        text-align: center;
+    }
+    .card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+    .price {
+        font-size: 18px;
+        color: #1a1a1a;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    .card button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        background: #2c3e50;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: 30px;
+        transition: 0.3s;
+    }
+    .card button:hover {
+        background: #9b6bdb;
+    }
+    
+    /* أزرار صفحة التفاصيل */
+    .detail-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    .detail-add-cart {
+        flex: 2;
+        padding: 14px;
+        background: linear-gradient(135deg, #9b6bdb, #3a86ff);
+        color: white;
+        border: none;
+        border-radius: 40px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .detail-wishlist {
+        flex: 1;
+        padding: 14px;
+        background: transparent;
+        color: #9b6bdb;
+        border: 2px solid #9b6bdb;
+        border-radius: 40px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .detail-wishlist:hover {
+        background: #9b6bdb;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-links">
+    <a href="index.html">🏠 WELCOME TO ASPEN HOME</a>
+    <a href="account.html">MY ACCOUNT</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="wishlist.html">MY WISHLIST</a>
+  </div>
+  <div class="top-auth" id="topAuth">
+    <a href="login.html">LOG IN</a>
+    <a href="register.html">REGISTER</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="logo-box">
+    <a href="index.html">
+      <img src="aspen.png" class="logo" onerror="this.src='https://placehold.co/100x80/9b6bdb/white?text=Aspen'">
+    </a>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search...">
+    <select id="categorySelect">
+      <option>All Categories</option>
+      <option>Mattresses</option>
+      <option>Pillows</option>
+      <option>Bed Base</option>
+    </select>
+    <button>🔍</button>
+  </div>
+  <div class="cart-area">
+    <button id="cartBtn">🛒<span id="count">0</span></button>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a href="index.html">🏠 HOME</a>
+  <a href="mattresses.html">MATTRESSES ▼</a>
+  <a href="pillows.html" class="active">PILLOWS</a>
+  <a href="bedbase.html">BED BASE & HEADBOARD</a>
+  <div class="lang" id="langSwitcher">
+    <span id="currentLang">🇺🇸 English</span> ▼
+    <div class="lang-dropdown" id="langDropdown">
+      <div onclick="switchLanguage('en')">🇺🇸 English</div>
+      <div onclick="switchLanguage('ar')">🇸🇦 العربية</div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-header">
+  <div class="container">
+    <h1 id="pageTitle">Our Pillows</h1>
+    <p id="pageSubtitle">Discover our collection of premium comfort pillows</p>
+  </div>
+</section>
+
+<section class="products-section">
+  <div class="products" id="products"></div>
+</section>
+
+<div id="productPage" class="product-page hidden">
+  <div class="product-gallery">
+    <img id="mainImage" class="main-image">
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+  <div class="product-info">
+    <p class="breadcrumb" id="breadcrumb">HOME > SHOP > PILLOWS</p>
+    <h1 id="detailName"></h1>
+    <div class="stars">★★★★★</div>
+    <p class="detail-price" id="detailPrice"></p>
+    <p class="selected-size-price" id="selectedSizePrice">اختر المقاس لمعرفة السعر</p>
+    <div class="review-box">
+      <h3 id="reviewTitle">Reviews Summary by AI:</h3>
+      <p id="reviewText">No Reviews Yet...</p>
+    </div>
+    <div id="detailDesc" class="detail-desc"></div>
+    <div class="detail-buttons">
+        <button class="detail-add-cart" id="addToCartBtn" onclick="addFromDetails()">🛍 ADD TO CART</button>
+        <button class="detail-wishlist" id="addToWishlistBtn" onclick="addCurrentToWishlist()">❤️ ADD TO WISHLIST</button>
+    </div>
+    <div class="qty-row">
+      <div class="qty-box">
+        <button onclick="minusQty()">-</button>
+        <span id="qty">1</span>
+        <button onclick="plusQty()">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cartBox" class="hidden">
+  <h2 id="cartTitle">🛒 السلة</h2>
+  <ul id="items"></ul>
+  <h3 id="total"></h3>
+  <button onclick="goToCheckout()" style="background: linear-gradient(135deg, #9b6bdb, #3a86ff); margin-bottom: 10px;">💳 إتمام الدفع</button>
+  <button id="whatsappOrderBtn" onclick="orderWhatsApp()">📱 اطلب عبر واتساب</button>
+</div>
+
+<a href="#" class="whatsapp">💬</a>
+
+<script>
+// ========== 14 منتج (مخدات) مع مواصفات كاملة ==========
+const products = [
+{ id:1, name:"Classic White Pillow", price:25, img:"https://placehold.co/400x300/f5f0ff/9b6bdb?text=Classic+Pillow", gallery:["https://placehold.co/400x300/f5f0ff/9b6bdb?text=Classic+1","https://placehold.co/400x300/f5f0ff/9b6bdb?text=Classic+2"], 
+  desc: `<strong>🤍 وسادة كلاسيكية بيضاء</strong><br><br>📍 <strong>الخامة:</strong> قطن 100% ناعم<br>📍 <strong>الحشوة:</strong> ألياف سيليكون عالية الجودة<br>📍 <strong>المقاسات:</strong> 50×70 سم، 50×90 سم<br>📍 <strong>الضمان:</strong> سنة واحدة<br><br><span class="feature-badge">قطني ناعم</span><span class="feature-badge">قابل للغسيل</span><span class="feature-badge">مضاد للحساسية</span>` },
+{ id:2, name:"Memory Foam Pillow", price:45, img:"https://placehold.co/400x300/d9d0ff/3a86ff?text=Memory+Foam", gallery:["https://placehold.co/400x300/d9d0ff/3a86ff?text=Memory+1","https://placehold.co/400x300/d9d0ff/3a86ff?text=Memory+2"], 
+  desc: `<strong>🫧 وسادة ميموري فوم</strong><br><br>📍 <strong>الخامة:</strong> ميموري فوم طبي<br>📍 <strong>الميزات:</strong> تتكيف مع شكل الرأس والرقبة<br>📍 <strong>المقاسات:</strong> 50×70 سم، 50×90 سم<br>📍 <strong>الضمان:</strong> سنتان<br><br><span class="feature-badge">ميموري فوم</span><span class="feature-badge">دعم للرقبة</span><span class="feature-badge">مضاد للبكتيريا</span>` },
+{ id:3, name:"Cooling Gel Pillow", price:55, img:"https://placehold.co/400x300/e0d9ff/9b6bdb?text=Cooling+Gel", gallery:["https://placehold.co/400x300/e0d9ff/9b6bdb?text=Cooling+1","https://placehold.co/400x300/e0d9ff/9b6bdb?text=Cooling+2"], 
+  desc: `<strong>❄️ وسادة جل تبريد</strong><br><br>📍 <strong>الخامة:</strong> طبقة جل تبريد + اسفنج ذكي<br>📍 <strong>الميزات:</strong> مثالية للأشخاص الذين يشعرون بالحرارة أثناء النوم<br>📍 <strong>المقاسات:</strong> 50×70 سم<br>📍 <strong>الضمان:</strong> سنتان<br><br><span class="feature-badge">جل تبريد</span><span class="feature-badge">تهوية ممتازة</span><span class="feature-badge">مضاد للبكتيريا</span>` },
+{ id:4, name:"Orthopedic Pillow", price:65, img:"https://placehold.co/400x300/9b6bdb/ffffff?text=Orthopedic", gallery:["https://placehold.co/400x300/9b6bdb/ffffff?text=Ortho+1","https://placehold.co/400x300/9b6bdb/ffffff?text=Ortho+2"], 
+  desc: `<strong>🩺 وسادة طبية (Orthopedic)</strong><br><br>📍 <strong>الخامة:</strong> اسفنج طبي عالي الجودة<br>📍 <strong>الميزات:</strong> تدعم العمود الفقري وتخفف آلام الرقبة<br>📍 <strong>المقاسات:</strong> 50×70 سم، 60×80 سم<br>📍 <strong>الضمان:</strong> 3 سنوات<br><br><span class="feature-badge">طبية</span><span class="feature-badge">تقويم فقرات</span><span class="feature-badge">دعم مثالي</span>` },
+{ id:5, name:"Goose Down Pillow", price:85, img:"https://placehold.co/400x300/3a86ff/ffffff?text=Goose+Down", gallery:["https://placehold.co/400x300/3a86ff/ffffff?text=Down+1","https://placehold.co/400x300/3a86ff/ffffff?text=Down+2"], 
+  desc: `<strong>🦢 وسادة ريش الأوز</strong><br><br>📍 <strong>الخامة:</strong> ريش أوز طبيعي 90% + ريش 10%<br>📍 <strong>الميزات:</strong> فخمة وناعمة جداً، تعطي شعوراً بالنعومة الفائقة<br>📍 <strong>المقاسات:</strong> 50×70 سم، 50×90 سم<br>📍 <strong>الضمان:</strong> سنتان<br><br><span class="feature-badge">ريش أوز طبيعي</span><span class="feature-badge">ناعم جداً</span><span class="feature-badge">فاخر</span>` },
+{ id:6, name:"Bamboo Pillow", price:49, img:"https://placehold.co/400x300/9b6bdb/ffffff?text=Bamboo", gallery:["https://placehold.co/400x300/9b6bdb/ffffff?text=Bamboo+1","https://placehold.co/400x300/9b6bdb/ffffff?text=Bamboo+2"], 
+  desc: `<strong>🎋 وسادة خيزران</strong><br><br>📍 <strong>الخامة:</strong> قماش خيزران طبيعي + حشوة اسفنج ذكي<br>📍 <strong>الميزات:</strong> مضادة للبكتيريا وصديقة للبيئة<br>📍 <strong>المقاسات:</strong> 50×70 سم، 60×80 سم<br>📍 <strong>الضمان:</strong> سنتان<br><br><span class="feature-badge">خيزران طبيعي</span><span class="feature-badge">صديق للبيئة</span><span class="feature-badge">مضاد للبكتيريا</span>` },
+{ id:7, name:"Latex Pillow", price:59, img:"https://placehold.co/400x300/3a86ff/ffffff?text=Latex", gallery:["https://placehold.co/400x300/3a86ff/ffffff?text=Latex+1","https://placehold.co/400x300/3a86ff/ffffff?text=Latex+2"], 
+  desc: `<strong>🌿 وسادة لاتكس طبيعي</strong><br><br>📍 <strong>الخامة:</strong> لاتكس طبيعي 100%<br>📍 <strong>الميزات:</strong> مرنة ومتينة، تدوم لسنوات طويلة<br>📍 <strong>المقاسات:</strong> 50×70 سم، 50×90 سم<br>📍 <strong>الضمان:</strong> 3 سنوات<br><br><span class="feature-badge">لاتكس طبيعي</span><span class="feature-badge">مرن</span><span class="feature-badge">متين</span>` },
+{ id:8, name:"Travel Pillow", price:29, img:"https://placehold.co/400x300/9b6bdb/ffffff?text=Travel", gallery:["https://placehold.co/400x300/9b6bdb/ffffff?text=Travel+1","https://placehold.co/400x300/9b6bdb/ffffff?text=Travel+2"], 
+  desc: `<strong>✈️ وسادة سفر</strong><br><br>📍 <strong>الخامة:</strong> ميكروفايبر ناعم + حشوة اسفنج<br>📍 <strong>الميزات:</strong> مريحة للرحلات الطويلة، قابلة للطي<br>📍 <strong>المقاسات:</strong> 30×40 سم<br>📍 <strong>الضمان:</strong> سنة واحدة<br><br><span class="feature-badge">خفيفة</span><span class="feature-badge">قابلة للطي</span><span class="feature-badge">مثالية للسفر</span>` },
+{ id:9, name:"Neck Support Pillow", price:39, img:"https://placehold.co/400x300/3a86ff/ffffff?text=Neck+Support", gallery:["https://placehold.co/400x300/3a86ff/ffffff?text=Neck+1","https://placehold.co/400x300/3a86ff/ffffff?text=Neck+2"], 
+  desc: `<strong>🦒 وسادة دعم الرقبة</strong><br><br>📍 <strong>الخامة:</strong> ميموري فوم + طبقة تبريد<br>📍 <strong>الميزات:</strong> مصممة لتقويم الفقرات وتخفيف آلام الرقبة<br>📍 <strong>المقاسات:</strong> 50×70 سم<br>📍 <strong>الضمان:</strong> سنتان<br><br><span class="feature-badge">دعم الرقبة</span><span class="feature-badge">ميموري فوم</span><span class="feature-badge">تقويم فقرات</span>` },
+{ id:10, name:"Body Pillow", price:69, img:"https://placehold.co/400x300/9b6bdb/ffffff?text=Body+Pillow", gallery:["https://placehold.co/400x300/9b6bdb/ffffff?text=Body+1","https://placehold.co/400x300/9b6bdb/ffffff?text=Body+2"], 
+  desc: `<strong>🛌 وسادة جسم كبيرة</strong><br><br>📍 <strong>الخامة:</strong> قطن ناعم + اسفنج عالي النعومة<br>📍 <strong>الميزات:</strong> تدعم الجسم بالكامل، مثالية للحوامل<br>📍 <strong>المقاسات:</strong> 140×50 سم<br>📍 <strong>الضمان:</strong> سنتان<br><br><span class="feature-badge">دعم كامل للجسم</span><span class="feature-badge">مثالية للحوامل</span><span class="feature-badge">ناعمة</span>` },
+{ id:11, name:"Kids Pillow", price:19, img:"https://placehold.co/400x300/3a86ff/ffffff?text=Kids", gallery:["https://placehold.co/400x300/3a86ff/ffffff?text=Kids+1","https://placehold.co/400x300/3a86ff/ffffff?text=Kids+2"], 
+  desc: `<strong>👶 وسادة أطفال</strong><br><br>📍 <strong>الخامة:</strong> قطن عضوي 100%<br>📍 <strong>الميزات:</strong> ناعمة وآمنة للأطفال، معتمدة طبياً<br>📍 <strong>المقاسات:</strong> 30×50 سم<br>📍 <strong>الضمان:</strong> سنة واحدة<br><br><span class="feature-badge">قطن عضوي</span><span class="feature-badge">آمن للأطفال</span><span class="feature-badge">معتمد طبياً</span>` },
+{ id:12, name:"Wedge Pillow", price:75, img:"https://placehold.co/400x300/9b6bdb/ffffff?text=Wedge", gallery:["https://placehold.co/400x300/9b6bdb/ffffff?text=Wedge+1","https://placehold.co/400x300/9b6bdb/ffffff?text=Wedge+2"], 
+  desc: `<strong>📐 وسادة إسفينية (Wedge)</strong><br><br>📍 <strong>الخامة:</strong> اسفنج عالي الكثافة<br>📍 <strong>الميزات:</strong> مثالية للقراءة أو الرفع، متعددة الاستخدامات<br>📍 <strong>المقاسات:</strong> 60×30×20 سم<br>📍 <strong>الضمان:</strong> سنتان<br><br><span class="feature-badge">متعددة الاستخدامات</span><span class="feature-badge">مثالية للقراءة</span><span class="feature-badge">اسفنج عالي الكثافة</span>` },
+{ id:13, name:"Cotton Pillow", price:35, img:"https://placehold.co/400x300/3a86ff/ffffff?text=Cotton", gallery:["https://placehold.co/400x300/3a86ff/ffffff?text=Cotton+1","https://placehold.co/400x300/3a86ff/ffffff?text=Cotton+2"], 
+  desc: `<strong>🌾 وسادة قطن 100%</strong><br><br>📍 <strong>الخامة:</strong> قطن طبيعي 100%<br>📍 <strong>الميزات:</strong> طبيعية وقابلة للتنفس، مناسبة لجميع الفصول<br>📍 <strong>المقاسات:</strong> 50×70 سم، 50×90 سم<br>📍 <strong>الضمان:</strong> سنة واحدة<br><br><span class="feature-badge">قطن طبيعي</span><span class="feature-badge">قابل للتنفس</span><span class="feature-badge">طبيعي</span>` },
+{ id:14, name:"Luxury Hotel Pillow", price:95, img:"https://placehold.co/400x300/9b6bdb/ffffff?text=Luxury+Hotel", gallery:["https://placehold.co/400x300/9b6bdb/ffffff?text=Hotel+1","https://placehold.co/400x300/9b6bdb/ffffff?text=Hotel+2"], 
+  desc: `<strong>🏨 وسادة فندقية فاخرة</strong><br><br>📍 <strong>الخامة:</strong> ريش أوز فاخر + قطن عالي الجودة<br>📍 <strong>الميزات:</strong> تجربة نوم 5 نجوم، نعومة فائقة<br>📍 <strong>المقاسات:</strong> 50×70 سم، 50×90 سم<br>📍 <strong>الضمان:</strong> 3 سنوات<br><br><span class="feature-badge">فاخرة</span><span class="feature-badge">ناعمة جداً</span><span class="feature-badge">جودة عالية</span>` }
+];
+
+// ========== نظام السلة الموحد ==========
+let cart = JSON.parse(localStorage.getItem('aspenCart')) || [];
+
+function saveCart() {
+    localStorage.setItem('aspenCart', JSON.stringify(cart));
+    updateCartDisplay();
+}
+
+function updateCartDisplay() {
+    const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+    const countSpan = document.getElementById('count');
+    if(countSpan) countSpan.innerText = count;
+    
+    const itemsContainer = document.getElementById("items");
+    const totalSpan = document.getElementById("total");
+    if(itemsContainer) {
+        let total = 0, html = "";
+        cart.forEach((item, i) => {
+            total += item.price * (item.quantity || 1);
+            html += `<li>${item.name} ${item.size ? `(${item.size})` : ''} x${item.quantity || 1} - ${(item.price * (item.quantity || 1)).toFixed(2)} دينار <button onclick="removeItem(${i})">❌</button></li>`;
+        });
+        itemsContainer.innerHTML = html;
+        if(totalSpan) totalSpan.innerText = "المجموع: " + total.toFixed(2) + " دينار";
+    }
+}
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    saveCart();
+}
+
+function addToCart(name, price, size = null, quantity = 1) {
+    const existingItem = cart.find(item => item.name === name && item.size === size);
+    if(existingItem) {
+        existingItem.quantity = (existingItem.quantity || 1) + quantity;
+    } else {
+        cart.push({ name: name, price: price, size: size, quantity: quantity });
+    }
+    saveCart();
+    alert(`✅ تمت إضافة ${name} إلى السلة`);
+}
+
+function goToCheckout() {
+    if(cart.length === 0) {
+        alert("السلة فارغة! أضف منتجات أولاً");
+        return;
+    }
+    window.location.href = "checkout.html";
+}
+
+function orderWhatsApp() {
+    if(cart.length === 0) {
+        alert("السلة فارغة! أضف منتجات أولاً");
+        return;
+    }
+    let message = "🛍️ طلب جديد من Aspen Home:%0A";
+    cart.forEach(item => {
+        message += `${item.name} ${item.size ? `(${item.size})` : ''} x${item.quantity || 1} - ${(item.price * (item.quantity || 1)).toFixed(2)} دينار%0A`;
+    });
+    window.open("https://wa.me/962797713850?text=" + message);
+}
+
+// ========== دوال قائمة الرغبات ==========
+function addCurrentToWishlist() {
+    if(!selectedProduct) return;
+    let wishlist = JSON.parse(localStorage.getItem('aspenWishlist')) || [];
+    if(wishlist.find(item => item.id === selectedProduct.id)) {
+        alert("المنتج موجود بالفعل في قائمة الرغبات");
+        return;
+    }
+    wishlist.push({ 
+        id: selectedProduct.id, 
+        name: selectedProduct.name, 
+        price: selectedProduct.price, 
+        img: selectedProduct.img 
+    });
+    localStorage.setItem('aspenWishlist', JSON.stringify(wishlist));
+    alert(`✅ تمت إضافة ${selectedProduct.name} إلى قائمة الرغبات`);
+}
+
+// ========== دوال العرض ==========
+let selectedProduct = null;
+let quantity = 1;
+
+function render() {
+    const container = document.getElementById("products");
+    if(!container) return;
+    container.innerHTML = "";
+    products.forEach(p => {
+        container.innerHTML += `
+            <div class="card">
+                <img src="${p.img}" onclick="openProduct(${p.id})">
+                <div class="card-body">
+                    <h3>${p.name}</h3>
+                    <p class="price">${p.price} دينار</p>
+                    <button onclick="openProduct(${p.id})">عرض المنتج</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function openProduct(id){
+    selectedProduct = products.find(p => p.id == id);
+    document.getElementById("productPage").classList.remove("hidden");
+    document.getElementById("detailName").innerText = selectedProduct.name;
+    document.getElementById("detailPrice").innerText = selectedProduct.price + " دينار";
+    document.getElementById("detailDesc").innerHTML = selectedProduct.desc;
+    document.getElementById("mainImage").src = selectedProduct.img;
+    let thumbs = "";
+    selectedProduct.gallery.forEach(img => thumbs += `<img src="${img}" onclick="changeImage('${img}')">`);
+    document.getElementById("thumbs").innerHTML = thumbs;
+    quantity = 1;
+    document.getElementById("qty").innerText = quantity;
+    document.getElementById("selectedSizePrice").innerHTML = "اختر المقاس لمعرفة السعر";
+    document.getElementById("addToCartBtn").innerHTML = translations[currentLanguage].addToCart;
+    document.getElementById("addToWishlistBtn").innerHTML = translations[currentLanguage].addToWishlist;
+    window.scrollTo({ top: document.getElementById("productPage").offsetTop - 50, behavior: "smooth" });
+}
+
+function changeImage(img){ document.getElementById("mainImage").src = img; }
+function plusQty(){ quantity++; document.getElementById("qty").innerText = quantity; }
+function minusQty(){ if(quantity > 1){ quantity--; document.getElementById("qty").innerText = quantity; } }
+
+function addFromDetails(){
+    addToCart(selectedProduct.name, selectedProduct.price, null, quantity);
+    alert("تمت إضافة المنتج إلى السلة");
+    document.getElementById("productPage").classList.add("hidden");
+}
+
+// ========== الترجمة ==========
+const translations = {
+    en: { pageTitle: "Our Pillows", pageSubtitle: "Discover our collection of premium comfort pillows", addToCart: "🛍 ADD TO CART", viewProduct: "View Product", addToWishlist: "❤️ ADD TO WISHLIST" },
+    ar: { pageTitle: "المخدات", pageSubtitle: "اكتشف مجموعتنا من المخدات الفاخرة", addToCart: "🛍 أضف إلى السلة", viewProduct: "عرض المنتج", addToWishlist: "❤️ أضف إلى المفضلة" }
+};
+
+let currentLanguage = localStorage.getItem("language") || "en";
+
+function switchLanguage(lang) {
+    currentLanguage = lang;
+    localStorage.setItem("language", lang);
+    document.getElementById("currentLang").innerHTML = lang === "en" ? "🇺🇸 English" : "🇸🇦 العربية";
+    document.querySelector("html").lang = lang === "en" ? "en" : "ar";
+    document.body.style.direction = lang === "en" ? "ltr" : "rtl";
+    document.getElementById("pageTitle").innerText = translations[currentLanguage].pageTitle;
+    document.getElementById("pageSubtitle").innerText = translations[currentLanguage].pageSubtitle;
+    document.getElementById("addToCartBtn").innerHTML = translations[currentLanguage].addToCart;
+    document.getElementById("addToWishlistBtn").innerHTML = translations[currentLanguage].addToWishlist;
+    render();
+    updateCartDisplay();
+}
+
+document.getElementById("langSwitcher").addEventListener("click", function(e) {
+    e.stopPropagation();
+    document.getElementById("langDropdown").classList.toggle("show");
+});
+document.addEventListener("click", function() {
+    document.getElementById("langDropdown").classList.remove("show");
+});
+
+document.getElementById("cartBtn").onclick = () => {
+    document.getElementById("cartBox").classList.toggle("hidden");
+};
+
+const savedLang = localStorage.getItem("language");
+if(savedLang) switchLanguage(savedLang);
+else switchLanguage("en");
+
+render();
+updateCartDisplay();
+document.querySelector(".whatsapp").href = "https://wa.me/962797713850";
+</script>
+
+</body>
+</html>

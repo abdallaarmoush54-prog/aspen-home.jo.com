@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspen Home | الفرشات</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            direction: rtl;
+        }
+
+        /* تعديل اتجاه القائمة المنسدلة للغة */
+body[dir="rtl"] .lang-dropdown {
+    left: auto;
+    right: 0;
+}
+
+body[dir="ltr"] .lang-dropdown {
+    right: auto;
+    left: 0;
+}
+
+body[dir="rtl"] .navbar {
+    flex-direction: row-reverse;
+}
+
+body[dir="rtl"] .top-links a {
+    margin-right: 0;
+    margin-left: 15px;
+}
+
+body[dir="rtl"] .search-box select {
+    border-left: none;
+    border-right: 1px solid #ddd;
+}
+
+body[dir="rtl"] .qty-box {
+    flex-direction: row;
+}
+        .topbar {
+            background: #ececec;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .topbar a {
+            text-decoration: none;
+            color: #777;
+            margin-right: 15px;
+        }
+        .topbar a:hover {
+            color: #9b6bdb;
+        }
+        .header {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            width: 100px;
+            height: auto;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 40px;
+            overflow: hidden;
+            width: 350px;
+        }
+        .search-box input {
+            border: none;
+            padding: 10px 15px;
+            flex: 1;
+            background: none;
+            outline: none;
+        }
+        .search-box select {
+            border: none;
+            padding: 10px;
+            background: none;
+            outline: none;
+            border-left: 1px solid #ddd;
+        }
+        .search-box button {
+            border: none;
+            background: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        .cart-area button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            position: relative;
+        }
+        #count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #9b6bdb;
+            color: white;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 11px;
+        }
+        .navbar {
+            background: #e8e8e8;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .navbar a {
+            text-decoration: none;
+            color: black;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .navbar a:hover, .navbar a.active {
+            color: #9b6bdb;
+        }
+        .lang {
+            position: relative;
+            background: white;
+            padding: 6px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 8px 0;
+            min-width: 120px;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .lang-dropdown.show {
+            display: block;
+        }
+        .lang-dropdown div {
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .lang-dropdown div:hover {
+            background: #f0f0f0;
+            color: #9b6bdb;
+        }
+        .detail-desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .detail-desc p {
+            margin-bottom: 10px;
+        }
+        .detail-desc strong {
+            color: #9b6bdb;
+            font-size: 17px;
+        }
+        .feature-badge {
+            display: inline-block;
+            background: #9b6bdb;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 3px;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            padding: 40px;
+            max-width: 2000px;
+            margin: 0 auto;
+        }
+        @media (max-width: 1000px) {
+            .products { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .products { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(155,107,219,0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 20px;
+            text-align: center;
+        }
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .price {
+            font-size: 20px;
+            color: #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .card button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #2c3e50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .card button:hover {
+            background: #9b6bdb;
+        }
+        .detail-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .detail-add-cart {
+            flex: 2;
+            padding: 14px;
+            background: linear-gradient(135deg, #9b6bdb, #3a86ff);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .detail-wishlist {
+            flex: 1;
+            padding: 14px;
+            background: transparent;
+            color: #9b6bdb;
+            border: 2px solid #9b6bdb;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .detail-wishlist:hover {
+            background: #9b6bdb;
+            color: white;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .selected-size-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #9b6bdb;
+            margin: 10px 0;
+        }
+        .page-header {
+            background: linear-gradient(135deg, #9b6bdb, #3a86ff);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-page {
+            display: flex;
+            gap: 40px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+        }
+        .product-gallery {
+            flex: 1;
+        }
+        .product-info {
+            flex: 1;
+        }
+        .main-image {
+            width: 100%;
+            border-radius: 16px;
+        }
+        .thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .thumbs img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .thumbs img:hover {
+            border-color: #9b6bdb;
+        }
+        .hidden {
+            display: none;
+        }
+        .product-options select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+        .qty-row {
+            margin-top: 20px;
+        }
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #ddd;
+            border-radius: 40px;
+            padding: 5px 15px;
+            width: fit-content;
+        }
+        .qty-box button {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .qty-box button:hover {
+            background: #9b6bdb;
+            color: white;
+            border-color: #9b6bdb;
+        }
+        .qty-box span {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+        .breadcrumb {
+            color: #888;
+            margin-bottom: 15px;
+        }
+        .stars {
+            color: #ffc107;
+            margin: 10px 0;
+        }
+        .review-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #9b6bdb;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 24px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        #cartBox {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            background: white;
+            width: 340px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border-radius: 16px;
+            z-index: 1000;
+        }
+        .footer {
+            background: #1a1a2e;
+            color: #ccc;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="top-links">
+        <a href="index.html" id="welcomeLink">🏠 WELCOME TO ASPEN HOME</a>
+        <a href="account.html" id="accountLink">MY ACCOUNT</a>
+        <a href="about.html" id="aboutLink">ABOUT US</a>
+        <a href="wishlist.html" id="wishlistLink">MY WISHLIST</a>
+    </div>
+    <div class="top-auth" id="topAuth">
+        <a href="login.html" id="loginLink">LOG IN</a>
+        <a href="register.html" id="registerLink">REGISTER</a>
+    </div>
+</div>
+
+<header class="header">
+    <div class="logo-box">
+        <a href="index.html">
+            <img src="aspen.png" class="logo" onerror="this.src='https://placehold.co/100x80/9b6bdb/white?text=Aspen'">
+        </a>
+    </div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search...">
+        <select id="categorySelect">
+            <option>All Categories</option>
+            <option>Mattresses</option>
+            <option>Pillows</option>
+            <option>Bed Base</option>
+        </select>
+        <button>🔍</button>
+    </div>
+    <div class="cart-area">
+        <button id="cartBtn">🛒<span id="count">0</span></button>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html" id="homeLink">🏠 HOME</a>
+    <a href="mattresses.html" class="active" id="mattressesLink">MATTRESSES ▼</a>
+    <a href="pillows.html" id="pillowsLink">PILLOWS</a>
+    <a href="bedbase.html" id="bedbaseLink">BED BASE & HEADBOARD</a>
+    <div class="lang" id="langSwitcher">
+        <span id="currentLang">🇺🇸 English</span> ▼
+        <div class="lang-dropdown" id="langDropdown">
+            <div onclick="switchLanguage('en')">🇺🇸 English</div>
+            <div onclick="switchLanguage('ar')">🇸🇦 العربية</div>
+            // في دالة switchLanguage، بعد document.body.style.direction
+document.body.setAttribute('dir', lang === "en" ? "ltr" : "rtl");
+document.body.style.textAlign = lang === "en" ? "left" : "right";
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 id="pageTitle">Our Mattresses</h1>
+        <p id="pageSubtitle">Discover our collection of premium quality mattresses</p>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="products" id="products"></div>
+</section>
+
+<div id="productPage" class="product-page hidden">
+    <div class="product-gallery">
+        <img id="mainImage" class="main-image">
+        <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="product-info">
+        <p class="breadcrumb" id="breadcrumb"></p>
+        <h1 id="detailName"></h1>
+        <div class="stars" id="stars">★★★★★</div>
+        <p class="selected-size-price" id="selectedSizePrice"></p>
+        <div class="review-box">
+            <h3 id="reviewTitle"></h3>
+            <p id="reviewText"></p>
+        </div>
+        <div id="detailDesc" class="detail-desc"></div>
+        <div class="product-options">
+            <select id="sizeSelect" onchange="changePrice()">
+                <option value=""></option>
+            </select>
+        </div>
+        <div class="qty-row">
+            <div class="qty-box">
+                <button onclick="minusQty()">-</button>
+                <span id="qty">1</span>
+                <button onclick="plusQty()">+</button>
+            </div>
+        </div>
+        <div class="detail-buttons">
+            <button class="detail-add-cart" id="addToCartBtn" onclick="addFromDetails()"></button>
+            <button class="detail-wishlist" id="addToWishlistBtn" onclick="addCurrentToWishlist()"></button>
+        </div>
+    </div>
+</div>
+
+<div id="cartBox" class="hidden">
+    <h2 id="cartTitle">🛒 سلة التسوق</h2>
+    <ul id="items"></ul>
+    <h3 id="total"></h3>
+    <button onclick="goToCheckout()" style="background: linear-gradient(135deg, #9b6bdb, #3a86ff); margin-bottom: 10px;" id="checkoutBtn">💳 إتمام الدفع</button>
+    <button onclick="orderWhatsApp()" id="whatsappOrderBtn">📱 اطلب عبر واتساب</button>
+</div>
+
+<a href="#" class="whatsapp">💬</a>
+
+<script>
+
+// ========== المنتجات مع الترجمة الكاملة ==========
+const products = [
+    { 
+        id:1, 
+        name:"Snowmass", 
+        nameAr:"سنوماس",
+        img:"sno.jpeg", 
+        gallery:["sno1.jpeg","sno.jpeg","sno.jpeg"], 
+        sizes: {
+            "90x190": 150,
+            "100x200": 220,
+            "120x200": 280,
+            "150x200": 350,
+            "180x200": 450,
+            "200x200": 550
+        },
+        desc: `<strong>❄️ Snowmass Luxury Mattress</strong><br><br>
+                📍 <strong>Composition:</strong> 11 layers + 5 layers<br>
+                📍 <strong>Materials:</strong> Natural Latex + Pocket Spring + Italian Foam<br>
+                📍 <strong>Height:</strong> 33-35 cm<br>
+                📍 <strong>Warranty:</strong> 10 years<br><br>
+                <span class="feature-badge">Natural Latex</span>
+                <span class="feature-badge">Pocket Spring</span>
+                <span class="feature-badge">Fire Resistant</span>
+                <span class="feature-badge">10 Years Warranty</span>`,
+        descAr: `<strong>❄️ فرشة سنوماس الفاخرة</strong><br><br>
+                📍 <strong>التركيبة:</strong> 11 طبقة + 5 طبقات<br>
+                📍 <strong>الخامات:</strong> لاتكس طبيعي + زنبرك بوكيت + اسفنج ايطالي<br>
+                📍 <strong>الارتفاع:</strong> 33-35 سم<br>
+                📍 <strong>الضمان:</strong> 10 سنوات<br><br>
+                <span class="feature-badge">لاتكس طبيعي</span>
+                <span class="feature-badge">زنبرك بوكيت</span>
+                <span class="feature-badge">مقاوم للحريق</span>
+                <span class="feature-badge">ضمان 10 سنوات</span>`
+    },
+    { 
+        id:2, 
+        name:"Serenity",
+        nameAr:"سيرينيتي", 
+        img:"sre.jpeg", 
+        gallery:["sre.jpeg","sre.jpeg","sre.jpeg"], 
+        sizes: {
+            "90x190": 140,
+            "100x200": 200,
+            "120x200": 260,
+            "150x200": 320,
+            "180x200": 420,
+            "200x200": 520
+        },
+        desc: `<strong>🌿 Serenity Mattress</strong><br><br>
+                📍 <strong>Composition:</strong> 10 layers + 5 layers<br>
+                📍 <strong>Materials:</strong> Memory Foam + Pocket Spring + High Resilience Foam<br>
+                📍 <strong>Height:</strong> 30 cm<br>
+                📍 <strong>Warranty:</strong> 8 years<br><br>
+                <span class="feature-badge">Memory Foam</span>
+                <span class="feature-badge">Pocket Spring</span>
+                <span class="feature-badge">Antibacterial</span>
+                <span class="feature-badge">8 Years Warranty</span>`,
+        descAr: `<strong>🌿 فرشة سيرينيتي</strong><br><br>
+                📍 <strong>التركيبة:</strong> 10 طبقات + 5 طبقات<br>
+                📍 <strong>الخامات:</strong> ميموري فوم + زنبرك بوكيت + اسفنج عالي المرونة<br>
+                📍 <strong>الارتفاع:</strong> 30 سم<br>
+                📍 <strong>الضمان:</strong> 8 سنوات<br><br>
+                <span class="feature-badge">ميموري فوم</span>
+                <span class="feature-badge">زنبرك بوكيت</span>
+                <span class="feature-badge">مضاد للبكتيريا</span>
+                <span class="feature-badge">ضمان 8 سنوات</span>`
+    },
+    { 
+        id:3, 
+        name:"Legacy",
+        nameAr:"ليجاسي", 
+        img:"lega.jpeg", 
+        gallery:["lega.jpeg","lega.jpeg","lega.jpeg"], 
+        sizes: {
+            "90x190": 130,
+            "100x200": 190,
+            "120x200": 250,
+            "150x200": 310,
+            "180x200": 400,
+            "200x200": 500
+        },
+        desc: `<strong>👑 Legacy Mattress</strong><br><br>
+                📍 <strong>Composition:</strong> 8 layers<br>
+                📍 <strong>Materials:</strong> Premium Cotton Fabric + Pocket Spring + High Density Foam<br>
+                📍 <strong>Height:</strong> 30 cm<br>
+                📍 <strong>Warranty:</strong> 6 years<br><br>
+                <span class="feature-badge">Premium Cotton</span>
+                <span class="feature-badge">Pocket Spring</span>
+                <span class="feature-badge">Fire Resistant</span>
+                <span class="feature-badge">6 Years Warranty</span>`,
+        descAr: `<strong>👑 فرشة ليجاسي</strong><br><br>
+                📍 <strong>التركيبة:</strong> 8 طبقات<br>
+                📍 <strong>الخامات:</strong> قماش قطني نخب أول + زنبرك بوكيت + اسفنج عالي الضغط<br>
+                📍 <strong>الارتفاع:</strong> 30 سم<br>
+                📍 <strong>الضمان:</strong> 6 سنوات<br><br>
+                <span class="feature-badge">قماش قطني فاخر</span>
+                <span class="feature-badge">زنبرك بوكيت</span>
+                <span class="feature-badge">مقاوم للحريق</span>
+                <span class="feature-badge">ضمان 6 سنوات</span>`
+    },
+    { 
+        id:4, 
+        name:"Velour",
+        nameAr:"فيلور", 
+        img:"velo.jpeg", 
+        gallery:["velo.jpeg","velo.jpeg","velo.jpeg"], 
+        sizes: {
+            "90x190": 120,
+            "100x200": 175,
+            "120x200": 230,
+            "150x200": 290,
+            "180x200": 370,
+            "200x200": 460
+        },
+        desc: `<strong>💜 Velour Mattress</strong><br><br>
+                📍 <strong>Composition:</strong> 9 inner layers<br>
+                📍 <strong>Materials:</strong> High Density Cotton Fabric + Spring + High Resilience Foam<br>
+                📍 <strong>Height:</strong> 30 cm<br>
+                📍 <strong>Warranty:</strong> 5 years<br><br>
+                <span class="feature-badge">Premium Cotton</span>
+                <span class="feature-badge">Fire Resistant</span>
+                <span class="feature-badge">5 Years Warranty</span>`,
+        descAr: `<strong>💜 فرشة فيلور (Velour)</strong><br><br>
+                📍 <strong>التركيبة:</strong> 9 طبقات داخلية<br>
+                📍 <strong>الخامات:</strong> قماش قطني كثافة عالية + زنبرك + اسفنج عالي المرونة<br>
+                📍 <strong>الارتفاع:</strong> 30 سم<br>
+                📍 <strong>الضمان:</strong> 5 سنوات<br><br>
+                <span class="feature-badge">قماش قطني فاخر</span>
+                <span class="feature-badge">مقاوم للحريق</span>
+                <span class="feature-badge">ضمان 5 سنوات</span>`
+    },
+    { 
+        id:5, 
+        name:"Royal Plus",
+        nameAr:"رويال بلس", 
+        img:"https://placehold.co/400x300/9b6bdb/white?text=Royal+Plus", 
+        gallery:["https://placehold.co/400x300/9b6bdb/white?text=Royal1","https://placehold.co/400x300/9b6bdb/white?text=Royal2"], 
+        sizes: {
+            "90x190": 180,
+            "100x200": 250,
+            "120x200": 320,
+            "150x200": 400,
+            "180x200": 520,
+            "200x200": 650
+        },
+        desc: `<strong>👑 Royal Plus Luxury Mattress</strong><br><br>
+                📍 <strong>Composition:</strong> 12 luxury layers<br>
+                📍 <strong>Materials:</strong> Premium Natural Latex + Cashmere + Pocket Spring<br>
+                📍 <strong>Height:</strong> 35 cm<br>
+                📍 <strong>Warranty:</strong> 12 years<br><br>
+                <span class="feature-badge">Premium Latex</span>
+                <span class="feature-badge">Cashmere</span>
+                <span class="feature-badge">12 Years Warranty</span>`,
+        descAr: `<strong>👑 فرشة رويال بلس الفاخرة</strong><br><br>
+                📍 <strong>التركيبة:</strong> 12 طبقة فاخرة<br>
+                📍 <strong>الخامات:</strong> لاتكس طبيعي فاخر + كاشيمير + زنبرك بوكيت<br>
+                📍 <strong>الارتفاع:</strong> 35 سم<br>
+                📍 <strong>الضمان:</strong> 12 سنة<br><br>
+                <span class="feature-badge">لاتكس فاخر</span>
+                <span class="feature-badge">كاشيمير</span>
+                <span class="feature-badge">ضمان 12 سنة</span>`
+    },
+    { 
+        id:6, 
+        name:"Cozy Pillow Top",
+        nameAr:"كوزي بيليتوب", 
+        img:"copl.jpeg", 
+        gallery:["copl.jpeg","copl.jpeg","copl.jpeg"], 
+        sizes: {
+            "90x190": 160,
+            "100x200": 230,
+            "120x200": 300,
+            "150x200": 380,
+            "180x200": 480,
+            "200x200": 580
+        },
+        desc: `<strong>🛏️ Cozy Pillow Top Mattress</strong><br><br>
+                📍 <strong>Composition:</strong> 9 inner layers + extra pillow top layer<br>
+                📍 <strong>Materials:</strong> 180gsm Cotton fabric treated against mold and moisture<br>
+                📍 <strong>Height:</strong> 30 cm<br>
+                📍 <strong>Warranty:</strong> 4 years<br><br>
+                <span class="feature-badge">Soft Pillow Top</span>
+                <span class="feature-badge">Moisture Resistant</span>
+                <span class="feature-badge">Steel Frame</span>
+                <span class="feature-badge">4 Years Warranty</span>`,
+        descAr: `<strong>🛏️ فرشة كوزي بيليتوب (Cozy Pillow Top)</strong><br><br>
+                📍 <strong>التركيبة:</strong> 9 طبقات داخلية + طبقة بيليتوب اضافية<br>
+                📍 <strong>الخامات:</strong> قماش قطني بكثافة 180 غم معالج ضد العفونة والرطوبة<br>
+                📍 <strong>الارتفاع:</strong> 30 سم<br>
+                📍 <strong>الضمان:</strong> 4 سنوات<br><br>
+                <span class="feature-badge">بيليتوب ناعم</span>
+                <span class="feature-badge">مضاد للرطوبة</span>
+                <span class="feature-badge">اطار فولاذي</span>
+                <span class="feature-badge">ضمان 4 سنوات</span>`
+    },
+    { 
+        id:7, 
+        name:"Elite Care",
+        nameAr:"إليت كير", 
+        img:"https://placehold.co/400x300/9b6bdb/white?text=Elite+Care", 
+        gallery:["https://placehold.co/400x300/9b6bdb/white?text=Elite1","https://placehold.co/400x300/9b6bdb/white?text=Elite2"], 
+        sizes: {
+            "90x190": 170,
+            "100x200": 240,
+            "120x200": 310,
+            "150x200": 390,
+            "180x200": 490,
+            "200x200": 600
+        },
+        desc: `<strong>🏥 Elite Care Medical Mattress</strong><br><br>
+                📍 <strong>Composition:</strong> 10 medical layers<br>
+                📍 <strong>Materials:</strong> Medical grade for spine alignment + Memory Foam + Medical Spring<br>
+                📍 <strong>Height:</strong> 32 cm<br>
+                📍 <strong>Warranty:</strong> 10 years<br><br>
+                <span class="feature-badge">Spine Alignment</span>
+                <span class="feature-badge">Medical Grade</span>
+                <span class="feature-badge">10 Years Warranty</span>`,
+        descAr: `<strong>🏥 فرشة اليت كير الطبية</strong><br><br>
+                📍 <strong>التركيبة:</strong> 10 طبقات طبية<br>
+                📍 <strong>الخامات:</strong> طبية لتقويم الفقرات + ميموري فوم + زنبرك طبي<br>
+                📍 <strong>الارتفاع:</strong> 32 سم<br>
+                📍 <strong>الضمان:</strong> 10 سنوات<br><br>
+                <span class="feature-badge">تقويم فقرات</span>
+                <span class="feature-badge">طبية</span>
+                <span class="feature-badge">ضمان 10 سنوات</span>`
+    },
+    { 
+        id:8, 
+        name:"Goodsleep",
+        nameAr:"جود سليب", 
+        img:"god.jpeg", 
+        gallery:["god.jpeg","god.jpeg","god.jpeg"], 
+        sizes: {
+            "90x190": 130,
+            "100x200": 190,
+            "120x200": 250,
+            "150x200": 310,
+            "180x200": 400,
+            "200x200": 500
+        },
+        desc: `<strong>😴 Goodsleep Mattress</strong><br><br>
+                📍 <strong>Composition:</strong> 7 comfortable layers<br>
+                📍 <strong>Materials:</strong> High quality foam + Soft cotton fabric<br>
+                📍 <strong>Height:</strong> 28 cm<br>
+                📍 <strong>Warranty:</strong> 5 years<br><br>
+                <span class="feature-badge">Peaceful Sleep</span>
+                <span class="feature-badge">Soft Cotton</span>
+                <span class="feature-badge">5 Years Warranty</span>`,
+        descAr: `<strong>😴 فرشة جود سليب (Goodsleep)</strong><br><br>
+                📍 <strong>التركيبة:</strong> 7 طبقات مريحة<br>
+                📍 <strong>الخامات:</strong> اسفنج عالي الجودة + قماش قطني ناعم<br>
+                📍 <strong>الارتفاع:</strong> 28 سم<br>
+                📍 <strong>الضمان:</strong> 5 سنوات<br><br>
+                <span class="feature-badge">نوم هانئ</span>
+                <span class="feature-badge">قطني ناعم</span>
+                <span class="feature-badge">ضمان 5 سنوات</span>`
+    }
+];
+
+// ========== الترجمة الكاملة ==========
+const translations = {
+    en: {
+        welcome: "🏠 WELCOME TO ASPEN HOME", myaccount: "MY ACCOUNT", aboutus: "ABOUT US",
+        wishlist: "MY WISHLIST", login: "LOG IN", register: "REGISTER", home: "🏠 HOME",
+        mattresses: "MATTRESSES ▼", pillows: "PILLOWS", bedbase: "BED BASE & HEADBOARD",
+        pageTitle: "Our Mattresses", pageSubtitle: "Discover our collection of premium quality mattresses",
+        addToCart: "🛍 ADD TO CART", viewProduct: "View Product", addToWishlist: "❤️ ADD TO WISHLIST",
+        cartTitle: "🛒 Shopping Cart", selectSize: "Select Size", price: "JOD",
+        chooseSize: "Select size to see price", reviewTitle: "Reviews Summary by AI:",
+        noReviews: "No Reviews Yet...", breadcrumb: "HOME > SHOP > MATTRESSES",
+        addedToCart: "✅ Product added to cart", cartEmpty: "Cart is empty! Add products first",
+        selectSizeFirst: "Please select size first", alreadyInWishlist: "Product already in wishlist",
+        addedToWishlist: "✅ Added to wishlist", searchPlaceholder: "Search...",
+        stars: "★★★★★", checkout: "💳 Checkout", whatsappOrder: "📱 Order via WhatsApp"
+    },
+    ar: {
+        welcome: "🏠 مرحباً بكم في اسبن هوم", myaccount: "حسابي", aboutus: "من نحن",
+        wishlist: "قائمة الرغبات", login: "تسجيل دخول", register: "إنشاء حساب",
+        home: "🏠 الرئيسية", mattresses: "الفرشات ▼", pillows: "المخدات",
+        bedbase: "قاعدة ورأسيات التخت", pageTitle: "الفرشات",
+        pageSubtitle: "اكتشف مجموعتنا من الفرشات عالية الجودة",
+        addToCart: "🛍 أضف إلى السلة", viewProduct: "عرض المنتج", addToWishlist: "❤️ أضف إلى المفضلة",
+        cartTitle: "🛒 سلة التسوق", selectSize: "اختر المقاس", price: "دينار",
+        chooseSize: "اختر المقاس لمعرفة السعر", reviewTitle: "ملخص التقييمات من الذكاء الاصطناعي:",
+        noReviews: "لا توجد تقييمات بعد...", breadcrumb: "الرئيسية > المتجر > الفرشات",
+        addedToCart: "✅ تمت إضافة المنتج إلى السلة", cartEmpty: "السلة فارغة! أضف منتجات أولاً",
+        selectSizeFirst: "الرجاء اختيار المقاس أولاً", alreadyInWishlist: "المنتج موجود بالفعل في قائمة الرغبات",
+        addedToWishlist: "✅ تمت الإضافة إلى قائمة الرغبات", searchPlaceholder: "بحث...",
+        stars: "★★★★★", checkout: "💳 إتمام الدفع", whatsappOrder: "📱 اطلب عبر واتساب"
+    }
+};
+
+// ========== نظام السلة ==========
+let cart = JSON.parse(localStorage.getItem('aspenCart')) || [];
+let currentLanguage = localStorage.getItem("language") || "en";
+let selectedProduct = null;
+let quantity = 1;
+let currentPrice = 0;
+
+function saveCart() {
+    localStorage.setItem('aspenCart', JSON.stringify(cart));
+    updateCartDisplay();
+}
+
+function updateCartDisplay() {
+    const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+    const countSpan = document.getElementById('count');
+    if(countSpan) countSpan.innerText = count;
+    
+    const itemsContainer = document.getElementById("items");
+    const totalSpan = document.getElementById("total");
+    if(itemsContainer) {
+        let total = 0, html = "";
+        cart.forEach((item, i) => {
+            total += item.price * (item.quantity || 1);
+            html += `<li>${item.name} ${item.size ? `(${item.size})` : ''} x${item.quantity || 1} - ${(item.price * (item.quantity || 1)).toFixed(2)} ${translations[currentLanguage].price} <button onclick="removeItem(${i})">❌</button></li>`;
+        });
+        itemsContainer.innerHTML = html;
+        if(totalSpan) totalSpan.innerText = "المجموع: " + total.toFixed(2) + " " + translations[currentLanguage].price;
+    }
+}
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    saveCart();
+}
+
+function goToCheckout() {
+    if(cart.length === 0) {
+        alert(translations[currentLanguage].cartEmpty);
+        return;
+    }
+    window.location.href = "checkout.html";
+}
+
+function orderWhatsApp() {
+    if(cart.length === 0) {
+        alert(translations[currentLanguage].cartEmpty);
+        return;
+    }
+    let message = "🛍️ طلب جديد من Aspen Home:%0A";
+    cart.forEach(item => {
+        message += `${item.name} ${item.size ? `(${item.size})` : ''} x${item.quantity || 1} - ${(item.price * (item.quantity || 1)).toFixed(2)} ${translations[currentLanguage].price}%0A`;
+    });
+    window.open("https://wa.me/962797713850?text=" + message);
+}
+
+function addCurrentToWishlist() {
+    if(!selectedProduct) return;
+    let wishlist = JSON.parse(localStorage.getItem('aspenWishlist')) || [];
+    if(wishlist.find(item => item.id === selectedProduct.id)) {
+        alert(translations[currentLanguage].alreadyInWishlist);
+        return;
+    }
+    wishlist.push({ 
+        id: selectedProduct.id, 
+        name: currentLanguage === "en" ? selectedProduct.name : selectedProduct.nameAr, 
+        price: currentPrice || Object.values(selectedProduct.sizes)[0], 
+        img: selectedProduct.img 
+    });
+    localStorage.setItem('aspenWishlist', JSON.stringify(wishlist));
+    alert(translations[currentLanguage].addedToWishlist);
+}
+
+function render() {
+    const container = document.getElementById("products");
+    if(!container) return;
+    container.innerHTML = "";
+    products.forEach(p => {
+        const displayName = currentLanguage === "en" ? p.name : p.nameAr;
+        const basePrice = Object.values(p.sizes)[0];
+        container.innerHTML += `
+            <div class="card">
+                <img src="${p.img}" onclick="openProduct(${p.id})">
+                <div class="card-body">
+                    <h3>${displayName}</h3>
+                    <p class="price">${basePrice} ${translations[currentLanguage].price}</p>
+                    <button onclick="openProduct(${p.id})">${translations[currentLanguage].viewProduct}</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function openProduct(id) {
+    selectedProduct = products.find(p => p.id == id);
+    const t = translations[currentLanguage];
+    
+    document.getElementById("productPage").classList.remove("hidden");
+    document.getElementById("detailName").innerText = currentLanguage === "en" ? selectedProduct.name : selectedProduct.nameAr;
+    document.getElementById("detailDesc").innerHTML = currentLanguage === "en" ? selectedProduct.desc : selectedProduct.descAr;
+    document.getElementById("mainImage").src = selectedProduct.img;
+    document.getElementById("reviewTitle").innerHTML = t.reviewTitle;
+    document.getElementById("reviewText").innerHTML = t.noReviews;
+    document.getElementById("breadcrumb").innerHTML = t.breadcrumb;
+    document.getElementById("selectedSizePrice").innerHTML = t.chooseSize;
+    document.getElementById("stars").innerHTML = t.stars;
+    
+    const sizeSelect = document.getElementById("sizeSelect");
+    sizeSelect.innerHTML = `<option value="">${t.selectSize}</option>`;
+    for(const [size, price] of Object.entries(selectedProduct.sizes)) {
+        sizeSelect.innerHTML += `<option value="${size}" data-price="${price}">${size} - ${price} ${t.price}</option>`;
+    }
+    
+    let thumbs = "";
+    selectedProduct.gallery.forEach(img => thumbs += `<img src="${img}" onclick="changeImage('${img}')">`);
+    document.getElementById("thumbs").innerHTML = thumbs;
+    
+    quantity = 1;
+    document.getElementById("qty").innerText = quantity;
+    document.getElementById("sizeSelect").value = "";
+    currentPrice = 0;
+    
+    window.scrollTo({ top: document.getElementById("productPage").offsetTop - 50, behavior: "smooth" });
+}
+
+function changeImage(img) {
+    document.getElementById("mainImage").src = img;
+}
+
+function plusQty() {
+    quantity++;
+    document.getElementById("qty").innerText = quantity;
+}
+
+function minusQty() {
+    if(quantity > 1) {
+        quantity--;
+        document.getElementById("qty").innerText = quantity;
+    }
+}
+
+function changePrice() {
+    const select = document.getElementById("sizeSelect");
+    const option = select.options[select.selectedIndex];
+    const price = option.getAttribute("data-price");
+    if(price) {
+        currentPrice = parseInt(price);
+        document.getElementById("selectedSizePrice").innerHTML = `<span class="old-price">${currentPrice + 80} ${translations[currentLanguage].price}</span> ${currentPrice} ${translations[currentLanguage].price}`;
+    } else {
+        document.getElementById("selectedSizePrice").innerHTML = translations[currentLanguage].chooseSize;
+        currentPrice = 0;
+    }
+}
+
+function addFromDetails() {
+    const size = document.getElementById("sizeSelect").value;
+    if(size === "" || !currentPrice) {
+        alert(translations[currentLanguage].selectSizeFirst);
+        return;
+    }
+    const productName = currentLanguage === "en" ? selectedProduct.name : selectedProduct.nameAr;
+    for(let i = 0; i < quantity; i++) {
+        cart.push({ name: productName + " - " + size, price: currentPrice, size: size, quantity: 1 });
+    }
+    saveCart();
+    alert(translations[currentLanguage].addedToCart);
+    document.getElementById("productPage").classList.add("hidden");
+}
+
+function switchLanguage(lang) {
+    currentLanguage = lang;
+    localStorage.setItem("language", lang);
+    const t = translations[currentLanguage];
+    
+    document.getElementById("currentLang").innerHTML = lang === "en" ? "🇺🇸 English" : "🇸🇦 العربية";
+    document.querySelector("html").lang = lang === "en" ? "en" : "ar";
+    document.body.style.direction = lang === "en" ? "ltr" : "rtl";
+    
+    document.getElementById("welcomeLink").innerHTML = t.welcome;
+    document.getElementById("accountLink").innerHTML = t.myaccount;
+    document.getElementById("aboutLink").innerHTML = t.aboutus;
+    document.getElementById("wishlistLink").innerHTML = t.wishlist;
+    document.getElementById("loginLink").innerHTML = t.login;
+    document.getElementById("registerLink").innerHTML = t.register;
+    document.getElementById("homeLink").innerHTML = t.home;
+    document.getElementById("mattressesLink").innerHTML = t.mattresses;
+    document.getElementById("pillowsLink").innerHTML = t.pillows;
+    document.getElementById("bedbaseLink").innerHTML = t.bedbase;
+    document.getElementById("pageTitle").innerHTML = t.pageTitle;
+    document.getElementById("pageSubtitle").innerHTML = t.pageSubtitle;
+    document.getElementById("addToCartBtn").innerHTML = t.addToCart;
+    document.getElementById("addToWishlistBtn").innerHTML = t.addToWishlist;
+    document.getElementById("cartTitle").innerHTML = t.cartTitle;
+    document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+    document.getElementById("checkoutBtn").innerHTML = t.checkout;
+    document.getElementById("whatsappOrderBtn").innerHTML = t.whatsappOrder;
+    document.getElementById("stars").innerHTML = t.stars;
+    
+    // إذا كانت صفحة المنتج مفتوحة، تحديثها
+    if(selectedProduct && !document.getElementById("productPage").classList.contains("hidden")) {
+        document.getElementById("detailName").innerText = currentLanguage === "en" ? selectedProduct.name : selectedProduct.nameAr;
+        document.getElementById("detailDesc").innerHTML = currentLanguage === "en" ? selectedProduct.desc : selectedProduct.descAr;
+        document.getElementById("breadcrumb").innerHTML = t.breadcrumb;
+        document.getElementById("reviewTitle").innerHTML = t.reviewTitle;
+        document.getElementById("selectedSizePrice").innerHTML = t.chooseSize;
+        
+        const sizeSelect = document.getElementById("sizeSelect");
+        const currentValue = sizeSelect.value;
+        sizeSelect.innerHTML = `<option value="">${t.selectSize}</option>`;
+        for(const [size, price] of Object.entries(selectedProduct.sizes)) {
+            sizeSelect.innerHTML += `<option value="${size}" data-price="${price}">${size} - ${price} ${t.price}</option>`;
+        }
+        sizeSelect.value = currentValue;
+        if(currentValue && currentPrice) {
+            document.getElementById("selectedSizePrice").innerHTML = `<span class="old-price">${currentPrice + 80} ${t.price}</span> ${currentPrice} ${t.price}`;
+        }
+    }
+    
+    render();
+    updateCartDisplay();
+}
+
+document.getElementById("langSwitcher").addEventListener("click", function(e) {
+    e.stopPropagation();
+    document.getElementById("langDropdown").classList.toggle("show");
+});
+document.addEventListener("click", function() {
+    document.getElementById("langDropdown").classList.remove("show");
+});
+
+document.getElementById("cartBtn").onclick = () => {
+    document.getElementById("cartBox").classList.toggle("hidden");
+};
+
+const savedLang = localStorage.getItem("language");
+if(savedLang) switchLanguage(savedLang);
+else switchLanguage("en");
+
+render();
+updateCartDisplay();
+document.querySelector(".whatsapp").href = "https://wa.me/962797713850";
+</script>
+
+</body>
+</html>
